@@ -592,14 +592,19 @@ tiers a system rather than three folders, every rule here is executable, not asp
 _Avoid_: the linter, stylelint
 
 **The linter**:
-The ESLint plugin an app installs to check how it uses the React binding. It reads source it does not
-own, so it reports only what is written in the file. The validator checks the kit; the linter checks
+The ESLint and Stylelint plugins an app installs to check how it uses the React binding and the styling
+hooks. They read source the kit does not own, so they report only what is written in the file. The validator checks the kit; the linter checks
 the kit's callers.
 _Avoid_: the validator, the checker
 
 **Lint preset**:
 A named set of the linter's rules with their severities: `recommended` or `strict`.
 _Avoid_: preset (unqualified: that is the Maker's), shared config, ruleset
+
+**Norm**:
+A limit a project puts on what the kit allows, set in `restrict-options`: "no frosted buttons". The
+project's, never the kit's, so no lint preset holds one.
+_Avoid_: constraint (the contract's), policy
 
 ## Maker
 

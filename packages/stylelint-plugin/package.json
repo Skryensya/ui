@@ -1,0 +1,40 @@
+{
+  "name": "@skryensya/stylelint-plugin",
+  "version": "0.0.4",
+  "private": true,
+  "type": "module",
+  "description": "Stylelint rules for the stylesheets of apps that use skryensya/ui: a styling hook that does not exist, or that the kit writes itself, fails in silence without them.",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./recommended": {
+      "types": "./src/recommended.ts",
+      "default": "./src/recommended.ts"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.ts && tsc -p tsconfig.build.json",
+    "check": "tsc -p tsconfig.json --noEmit && vitest run",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "stylelint": ">=16"
+  },
+  "devDependencies": {
+    "@skryensya/core": "workspace:*",
+    "@types/node": "catalog:",
+    "esbuild": "^0.28.1",
+    "postcss-scss": "^4.0.9",
+    "stylelint": "^18.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.11"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

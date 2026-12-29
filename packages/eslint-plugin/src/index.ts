@@ -2,14 +2,17 @@ import type { ESLint, Linter } from "eslint";
 import { iconOnlyNeedsName } from "./rules/icon-only-needs-name.js";
 import { noHandrolledWidget } from "./rules/no-handrolled-widget.js";
 import { noHandwrittenAnatomy } from "./rules/no-handwritten-anatomy.js";
+import { restrictOptions } from "./rules/restrict-options.js";
 
 const rules = {
   "icon-only-needs-name": iconOnlyNeedsName,
   "no-handrolled-widget": noHandrolledWidget,
   "no-handwritten-anatomy": noHandwrittenAnatomy,
+  "restrict-options": restrictOptions,
 };
 
-type Severities = Record<keyof typeof rules, Linter.StringSeverity>;
+/** `restrict-options` holds a project's own norms, so no preset can turn it on. */
+type Severities = Record<Exclude<keyof typeof rules, "restrict-options">, Linter.StringSeverity>;
 
 const base: ESLint.Plugin = { meta: { name: "@skryensya/eslint-plugin" }, rules };
 
@@ -31,7 +34,7 @@ const plugin: ESLint.Plugin & { configs: { recommended: Linter.Config[]; strict:
       "no-handrolled-widget": "error",
       "no-handwritten-anatomy": "warn",
     }),
-    /** Every rule is an error. */
+    /** Every rule the kit has an opinion on is an error. */
     strict: preset("strict", {
       "icon-only-needs-name": "error",
       "no-handrolled-widget": "error",

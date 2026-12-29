@@ -164,7 +164,23 @@ export default [
 ];
 ```
 
-The rules and the presets are in [its README](packages/eslint-plugin/README.md).
+The rules, the presets and how to add your own norms are in [its README](packages/eslint-plugin/README.md).
+
+`@skryensya/stylelint-plugin` checks the stylesheets: an override of a styling hook that does not exist does
+nothing and says nothing.
+
+<!-- x-release-please-start-version -->
+```bash
+SKRYENSYA_VERSION=0.0.4
+pnpm add -D stylelint \
+  https://github.com/Skryensya/ui/releases/download/v${SKRYENSYA_VERSION}/skryensya-stylelint-plugin-${SKRYENSYA_VERSION}.tgz
+```
+<!-- x-release-please-end -->
+
+```js
+// stylelint.config.js
+export default { extends: ["@skryensya/stylelint-plugin/recommended"] };
+```
 
 Optional packages use the same release URL pattern: `skryensya-phone-<version>.tgz` and
 `skryensya-devtools-<version>.tgz`.
@@ -185,6 +201,7 @@ report. The command above serves the same site locally.
 | [`@skryensya/editor`](packages/editor) | The ProseMirror engine behind the Editor contract: schema, commands, keymap, serialization. |
 | [`@skryensya/devtools`](packages/devtools) | Optional runtime debug overlay: hit-area visualization and inspection aids. |
 | [`@skryensya/eslint-plugin`](packages/eslint-plugin) | ESLint rules and presets for apps that use the React binding, read from the contracts ([ADR-0041](docs/decisions/0041-the-linter-reads-the-contract-and-reports-only-what-it-can-see.md)). |
+| [`@skryensya/stylelint-plugin`](packages/stylelint-plugin) | Stylelint rules for the styling hooks an app overrides ([ADR-0042](docs/decisions/0042-a-name-that-means-nothing-is-an-error.md)). |
 | [`@skryensya/phone`](packages/phone) | The numbering plans behind Input's phone format: `libphonenumber-js` wrapped as a registrable plan. Optional; installs from the release like the rest. |
 
 ### Tooling

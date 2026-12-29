@@ -20,9 +20,9 @@ describe("the presets", () => {
     ]);
   });
 
-  it("strict makes every rule an error", () => {
+  it("strict makes every rule the kit has an opinion on an error", () => {
     expect(lint([files, ...plugin.configs.strict]).map(([, severity]) => severity)).toEqual([2, 2]);
-    expect(Object.keys(plugin.configs.strict[0]!.rules!).sort()).toEqual(Object.keys(plugin.rules!).map((rule) => `skryensya/${rule}`).sort());
+    expect(Object.keys(plugin.configs.strict[0]!.rules!).sort()).toEqual(Object.keys(plugin.rules!).filter((rule) => rule !== "restrict-options").map((rule) => `skryensya/${rule}`).sort());
   });
 });
 

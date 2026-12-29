@@ -32,7 +32,16 @@ export type Component = {
   readonly entry: string;
 };
 
+export type OptionFacts = {
+  /** Every value it takes, when the contract lists them. */
+  readonly values?: readonly string[];
+  /** What the component does when the prop is left out. */
+  readonly default?: string | boolean | number;
+};
+
 export type ContractData = {
+  /** React component → the props that are contract options. */
+  readonly options: Readonly<Record<string, Readonly<Record<string, OptionFacts>>>>;
   /** React component → its icon-only rules. */
   readonly iconOnly: Readonly<Record<string, readonly IconOnlyRule[]>>;
   /** ARIA role → the React components that own it. */
@@ -59,8 +68,24 @@ function add(list: readonly Component[] | undefined, component: Component): read
   return list?.some(({ name }) => name === component.name) ? list : [...(list ?? []), component];
 }
 
+function factsOf(contract: ComponentContract, name: string): OptionFacts {
+  const option = contract.options[name]!;
+  const source = option.valuesFrom;
+  const values = option.values ?? (source && (contracts as Record<string, ComponentContract>)[source.contract]?.options[source.option]?.values);
+  return { ...(values && { values }), ...(option.default !== undefined && { default: option.default }) };
+}
+
+/** One prop over several signatures of a component: any of their values, and a default only if they agree on it. */
+function merged(a: OptionFacts, b: OptionFacts): OptionFacts {
+  return {
+    ...(a.values && b.values && { values: [...new Set([...a.values, ...b.values])] }),
+    ...(a.default !== undefined && a.default === b.default && { default: a.default }),
+  };
+}
+
 function derive(): ContractData {
   const all = Object.values(contracts) as readonly ComponentContract[];
+  const options: Record<string, Record<string, OptionFacts>> = {};
   const iconOnly: Record<string, IconOnlyRule[]> = {};
   const parts: Record<string, readonly Component[]> = {};
 
@@ -68,6 +93,15 @@ function derive(): ContractData {
     const main = componentOf(contract, Object.keys(contract.signatures)[0]!);
     if (!main) continue;
     const propOf = (option: string) => contract.options[option]?.prop ?? option;
+
+    for (const [id, signature] of Object.entries(contract.signatures)) {
+      const props = (options[componentOf(contract, id)!.name] ??= {});
+      for (const option of signature.options) {
+        const facts = factsOf(contract, option);
+        const prop = propOf(option);
+        props[prop] = props[prop] ? merged(props[prop], facts) : facts;
+      }
+    }
 
     for (const rule of contract.a11y ?? []) {
       const option = Object.entries(rule.when).find(([name, value]) => /iconOnly$/i.test(name) && value === true)?.[0];
@@ -97,7 +131,7 @@ function derive(): ContractData {
       if (component) roles[role] = add(roles[role], component);
     }
   }
-  return { iconOnly, roles, parts };
+  return { options, iconOnly, roles, parts };
 }
 
 export const contractData: ContractData = derive();

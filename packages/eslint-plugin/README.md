@@ -24,7 +24,33 @@ export default [
 | `no-handrolled-widget` | `role="dialog"`, `role="tablist"` and the other roles the kit ships a component for, written by hand | error | error |
 | `no-handwritten-anatomy` | A component's part class (`sk-tabs__list`) typed on a DOM element instead of rendering the component | warn | error |
 
-Option values are not here: TypeScript already rejects `variant="loud"`.
+| `restrict-options` | An option value your project has decided not to use | off | off |
+
+Which values exist is not checked: TypeScript already rejects `variant="loud"`.
+
+## Your own norms
+
+`restrict-options` narrows what a component may do in your project, or in one folder of it:
+
+```js
+export default [
+  ...skryensya.configs.recommended,
+  {
+    files: ["src/checkout/**"],
+    rules: {
+      "skryensya/restrict-options": ["error", {
+        Button: {
+          appearance: ["plain", "tactile"],
+          tone: { allow: ["neutral", "accent"], message: "Nothing is deleted in checkout." },
+        },
+      }],
+    },
+  },
+];
+```
+
+Leaving a prop out counts as its default. A component, option or value that does not exist stops ESLint with
+an error, so a typo cannot pass for a norm everyone follows.
 
 ## What it stays silent about
 
@@ -32,5 +58,5 @@ A value that is not written in the file is unknown, and unknown is never reporte
 (`{...props}`), a variable, the inside of another component. The binding's own warnings in development
 cover those once they render.
 
-It reads JSX only. Stylesheets and the authored HTML of the Vanilla binding are not checked; there, part
-classes are exactly what you are meant to write.
+It reads JSX only. Stylesheets have [their own plugin](../stylelint-plugin/README.md); the authored HTML of the Vanilla
+binding is not checked, and there part classes are exactly what you are meant to write.

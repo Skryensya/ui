@@ -15,6 +15,7 @@
         "packages/phone/package.json",
         "packages/devtools/package.json",
         "packages/eslint-plugin/package.json",
+        "packages/stylelint-plugin/package.json",
         "packages/cli/package.json",
         "README.md",
         "packages/cli/README.md"

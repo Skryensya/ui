@@ -68,6 +68,21 @@ function expressionValue(expression: JSXExpressionContainer["expression"]): unkn
   return UNKNOWN;
 }
 
+/** Every value an attribute can be seen to take, through conditionals; the branches it cannot read are left out. */
+export function writtenValues(entry: JSXAttribute): unknown[] {
+  const visit = (node: AnyNode): unknown[] => {
+    if (node.type === "ConditionalExpression") {
+      const { consequent, alternate } = node as unknown as { consequent: AnyNode; alternate: AnyNode };
+      return [...visit(consequent), ...visit(alternate)];
+    }
+    const value = expressionValue(node as Expression);
+    return value === UNKNOWN ? [] : [value];
+  };
+  if (entry.value?.type === "JSXExpressionContainer") return visit(entry.value.expression);
+  const value = staticValue(entry);
+  return value === UNKNOWN ? [] : [value];
+}
+
 /** Whether content could put text on the page. True for anything unknown; false only when provably textless. */
 export function mayHaveText(node: AnyNode | null | undefined): boolean {
   if (!node) return false;
