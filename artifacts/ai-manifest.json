@@ -3373,6 +3373,18 @@
           {
             "date": "2026-12-29",
             "en": {
+              "body": "The value of <code>--sk-anchored-z</code> was lost on opening, so a positioned control later in the page was painted over it. It now holds: by default, the <code>--z-popover</code> layer.",
+              "title": "An open menu is no longer painted under other controls"
+            },
+            "es": {
+              "body": "El valor de <code>--sk-anchored-z</code> se perdía al abrir, así que un control posicionado que viniera después se pintaba encima. Ahora se respeta: por defecto, la capa <code>--z-popover</code>.",
+              "title": "El menú abierto ya no queda debajo de otros controles"
+            },
+            "kind": "bugfix"
+          },
+          {
+            "date": "2026-12-29",
+            "en": {
               "body": "<code>align=\"end\"</code> (<code>data-align=\"end\"</code> in HTML) lines the menu up with the end edge of its button. Use it when the button sits at the end of its container, so the menu does not hang out of it. Without it, it lines up with the start, as before.",
               "title": "The menu can line up with the end of its button"
             },
@@ -5939,6 +5951,18 @@
       {
         "date": null,
         "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "The value of <code>--sk-anchored-z</code> was lost on opening, so a positioned control later in the page was painted over it. It now holds: by default, the <code>--z-popover</code> layer.",
+              "title": "An open tooltip is no longer painted under other controls"
+            },
+            "es": {
+              "body": "El valor de <code>--sk-anchored-z</code> se perdía al abrir, así que un control posicionado que viniera después se pintaba encima. Ahora se respeta: por defecto, la capa <code>--z-popover</code>.",
+              "title": "El tooltip abierto ya no queda debajo de otros controles"
+            },
+            "kind": "bugfix"
+          },
           {
             "date": "2026-12-29",
             "en": {
@@ -55063,7 +55087,7 @@
     "working": "0.0.5"
   },
   "schemaVersion": "2.3",
-  "sourceHash": "788f53af28e24846",
+  "sourceHash": "7ac7ed3099449232",
   "vocabulary": {
     "a11y": "When `when` holds, one of `requiresOneOf` must be given: an option, a raw attribute, a filled slot, or a child signature by name.",
     "atLeastOneOf": "At least one member of each group counts: a filled slot, a boolean option set to true, or an option other than its default.",

@@ -47,6 +47,14 @@
     z-index: var(--sk-anchored-z);
   }
 
+  /* A machine writes `z-index: var(--z-index)` inline, and copies into `--z-index` what the CONTENT computes,
+   * which is `auto` in most of them: that beat the declaration above, and an open box was painted under any
+   * later positioned control. `!important` is what outranks an inline value. `:where()` keeps it at zero
+   * specificity, so a component that needs another layer (the date picker) still says so. */
+  :where(.sk-anchored) {
+    --z-index: var(--sk-anchored-z) !important;
+  }
+
   /* ── THE ARROW, OPTIONAL ─────────────────────────────────────────────────────
    * A square rotated 45° that peeks out of the edge of the box toward the anchor. It is authored, not
    * invented: if the markup does not bring `.sk-anchored-arrow`, there is no arrow, and that is the

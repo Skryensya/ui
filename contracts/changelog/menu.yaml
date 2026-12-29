@@ -14,6 +14,14 @@ entries:
       title: "Submenus open from the keyboard in server-rendered pages"
       body: "In server-rendered React, a submenu's ids did not match the browser's and the arrow keys could not open it."
   - date: 2026-12-29
+    kind: bugfix
+    es:
+      title: "El menú abierto ya no queda debajo de otros controles"
+      body: "El valor de <code>--sk-anchored-z</code> se perdía al abrir, así que un control posicionado que viniera después se pintaba encima. Ahora se respeta: por defecto, la capa <code>--z-popover</code>."
+    en:
+      title: "An open menu is no longer painted under other controls"
+      body: "The value of <code>--sk-anchored-z</code> was lost on opening, so a positioned control later in the page was painted over it. It now holds: by default, the <code>--z-popover</code> layer."
+  - date: 2026-12-29
     kind: feature
     target: align
     es:
