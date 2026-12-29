@@ -1041,7 +1041,9 @@ async function compileRealization(authored: Realization, shared: Shared): Promis
           ];
           // A box with nothing in it that paints nothing and sizes nothing (segments' hidden labels'
           // wrapper) is not drawn: auto layout would still give it a gap.
-          if (!inside.length && !strokes.length && !fills.length && !effects.length && !box.width && !box.height && !absolute) continue;
+          // A side of zero is no size: a ButtonGroup's inset divider is a zero-width span whose line is an undrawn `::before`.
+          const takesRoom = (side: typeof box.width | typeof box.height) => side !== undefined && !("value" in side && side.value === 0);
+          if (!inside.length && !strokes.length && !fills.length && !effects.length && !takesRoom(box.width) && !takesRoom(box.height) && !absolute) continue;
           const lone = inside.length === 1 && inside[0].kind === "icon" && inside[0].visibleProperty ? inside[0] : undefined;
           out.push({
             kind: "frame",
