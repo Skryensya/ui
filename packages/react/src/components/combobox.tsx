@@ -7,7 +7,8 @@ import {
 import { formFieldParts } from "@skryensya/core/form-field";
 import { tagParts } from "@skryensya/core/tag";
 import { combobox } from "@skryensya/core/machines";
-import { normalizeProps, Portal, useMachine } from "@zag-js/react";
+import { normalizeProps, useMachine } from "@zag-js/react";
+import { Portal } from "../portal.js";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { anchoredPositioning } from "@skryensya/core/anchored";
 import { anchorProps, positionerProps } from "./anchored.js";

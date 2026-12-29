@@ -8,7 +8,8 @@ import {
   type SelectValueChangeDetails,
 } from "@skryensya/core/select";
 import { select } from "@skryensya/core/machines";
-import { normalizeProps, Portal, useMachine } from "@zag-js/react";
+import { normalizeProps, useMachine } from "@zag-js/react";
+import { Portal } from "../portal.js";
 import { useId, useMemo, useRef, type ReactNode, type RefObject } from "react";
 import { anchorProps, positionerProps } from "./anchored.js";
 import { Icon } from "./icon.js";

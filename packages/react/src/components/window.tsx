@@ -11,7 +11,8 @@ import {
   type WindowStageChangeDetails,
 } from "@skryensya/core/window";
 import { floatingPanel } from "@skryensya/core/machines";
-import { normalizeProps, Portal, useMachine } from "@zag-js/react";
+import { normalizeProps, useMachine } from "@zag-js/react";
+import { Portal } from "../portal.js";
 import { useId, useRef, type HTMLAttributes, type ReactNode, type RefObject } from "react";
 import { Icon } from "./icon.js";
 

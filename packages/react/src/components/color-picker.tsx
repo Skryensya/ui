@@ -2,7 +2,8 @@ import { colorPickerAttrs, colorPickerParts, colorPickerPanelParts, colorPickerE
 import { colorPickerContract } from "@skryensya/core/color-picker";
 import { normalizeHex } from "@skryensya/core/color";
 import { colorPicker } from "@skryensya/core/machines";
-import { normalizeProps, Portal, useMachine, type PropTypes } from "@zag-js/react";
+import { normalizeProps, useMachine, type PropTypes } from "@zag-js/react";
+import { Portal } from "../portal.js";
 import { useId, useRef, useState, type RefObject } from "react";
 import { anchoredPositioning } from "@skryensya/core/anchored";
 import { anchorProps, positionerProps } from "./anchored.js";

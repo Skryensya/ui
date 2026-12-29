@@ -18,7 +18,8 @@ import {
 } from "@skryensya/core/calendar";
 import type { DateValue, DateView, DayTableCellState } from "@skryensya/core/calendar";
 import { datePicker } from "@skryensya/core/machines";
-import { normalizeProps, Portal, useMachine } from "@zag-js/react";
+import { normalizeProps, useMachine } from "@zag-js/react";
+import { Portal } from "../portal.js";
 import { useId, useRef, type ReactNode, type RefObject } from "react";
 import { anchoredPositioning } from "@skryensya/core/anchored";
 import { anchorProps, positionerProps } from "./anchored.js";

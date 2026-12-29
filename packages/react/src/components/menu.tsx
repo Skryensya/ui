@@ -15,7 +15,8 @@ import {
   type IntentReadoutHandle,
 } from "@skryensya/core/menu-intent-readout";
 import { createMenuSafeArea, type MenuSafeAreaHandle } from "@skryensya/core/menu-safe-area";
-import { normalizeProps, Portal, useMachine } from "@zag-js/react";
+import { normalizeProps, useMachine } from "@zag-js/react";
+import { Portal } from "../portal.js";
 import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useDirection } from "../direction.js";
 import { anchorProps, positionerProps } from "./anchored.js";

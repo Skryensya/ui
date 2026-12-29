@@ -3,7 +3,8 @@ import { tooltip } from "@skryensya/core/machines";
 import { segmentedContract, segmentedEvents, segmentedParts, type SegmentedOption } from "@skryensya/core/segmented";
 import { iconOnlyOptionLabels } from "@skryensya/core/segmented-dom";
 import { tooltipContract, tooltipDefaultPlacement, tooltipParts, tooltipPlacementToZag } from "@skryensya/core/tooltip";
-import { mergeProps, normalizeProps, Portal, useMachine } from "@zag-js/react";
+import { mergeProps, normalizeProps, useMachine } from "@zag-js/react";
+import { Portal } from "../portal.js";
 import { useId, useLayoutEffect, useRef, useState, type HTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { positionerProps } from "./anchored.js";
 

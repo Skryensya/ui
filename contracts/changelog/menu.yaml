@@ -6,6 +6,14 @@
 surface: "a264d25cc7b9da09"
 entries:
   - date: 2026-12-29
+    kind: bugfix
+    es:
+      title: "Los submenús abren con el teclado en páginas renderizadas en el servidor"
+      body: "En React con render en servidor, los ids de un submenú no coincidían con los del navegador y las flechas no lo abrían."
+    en:
+      title: "Submenus open from the keyboard in server-rendered pages"
+      body: "In server-rendered React, a submenu's ids did not match the browser's and the arrow keys could not open it."
+  - date: 2026-12-29
     kind: feature
     target: align
     es:

@@ -1,7 +1,8 @@
 import { select } from "@skryensya/core/machines";
 import { selectParts, selectPositioning } from "@skryensya/core/select";
 import { formatTimeValue, generateTimeOptions, getPeriodLabels, getTimeFieldTokens, parseTimeValue, resolveHourCycle, segmentBounds, timeFieldParts, to12Hour, to24Hour, type HourCycle, type Period, type TimeFieldOption, type TimeFieldSegmentType, type TimeFieldValueChangeDetails, type TimeValue, timeFieldContract } from "@skryensya/core/time-field";
-import { normalizeProps, Portal, useMachine } from "@zag-js/react";
+import { normalizeProps, useMachine } from "@zag-js/react";
+import { Portal } from "../portal.js";
 import {
   useEffect,
   useId,
