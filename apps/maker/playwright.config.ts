@@ -13,7 +13,7 @@ export default defineConfig({
   testDir: "./tests",
   timeout: 60_000,
   fullyParallel: true,
-  workers: process.env.CI ? undefined : 4,
+  workers: process.env.CI ? undefined : 2,
   reporter: process.env.CI ? "github" : "list",
   use: { baseURL: `http://localhost:${PORT}`, viewport: { width: 1600, height: 1000 } },
   webServer: [

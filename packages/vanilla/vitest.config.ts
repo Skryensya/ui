@@ -1,6 +1,10 @@
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { configDefaults, defineConfig } from "vitest/config";
 
+const exclude = [...configDefaults.exclude, "dist/**"];
+/** Replaces `window.location`, which a VM context does not allow. */
+const ownProcess = ["src/components/command-palette.test.ts"];
+
 export default defineConfig({
   // The plugin compiles the `.svelte` files (the machine-backed enhancers) in the tests, the same way
   // Vite will on the site. The machine-less enhancers are still pure `.ts`.
@@ -10,9 +14,8 @@ export default defineConfig({
   // the resolution is not altered.
   resolve: process.env.VITEST ? { conditions: ["browser"] } : undefined,
   test: {
-    exclude: [...configDefaults.exclude, "dist/**"],
     environment: "jsdom",
-    setupFiles: ["./src/test-setup.ts"],
+    setupFiles: ["./src/test-setup.ts", "./src/test-teardown.ts"],
     /*
      * The same as in `packages/react/vitest.config.ts`, and for the same reason: the full reasoning with
      * the measurements is there. This package's enhancers drive the SAME Zag machines (shared from
@@ -24,5 +27,10 @@ export default defineConfig({
      * happen before fixing it is waiting for the red to show up at a worse time.
      */
     testTimeout: 15_000,
+    /* `vmForks`, and why not `isolate: false`: measured in `packages/react/vitest.config.ts`. */
+    projects: [
+      { extends: true, test: { name: "dom", pool: "vmForks", exclude: [...exclude, ...ownProcess] } },
+      { extends: true, test: { name: "own-process", include: ownProcess, exclude } },
+    ],
   },
 });

@@ -10,6 +10,9 @@
     "contracts/semantic/**",
     "contracts/changelog/**"
   ],
+  // How many workers, and whether this run holds the machine's queue (scripts/heavy.ts): neither changes a
+  // result, so they reach the tasks without being part of any hash.
+  "globalPassThroughEnv": ["VITEST_MAX_WORKERS", "SK_HEAVY", "SK_HEAVY_PORT"],
   "tasks": {
     "check": {
       "dependsOn": [

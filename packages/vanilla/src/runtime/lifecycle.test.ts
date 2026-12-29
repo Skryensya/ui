@@ -40,8 +40,7 @@ describe("a mounted component whose markup goes away", () => {
     expect(countMountedComponents(first)).toBe(2);
 
     first.remove();
-    await frame();
-    expect(cleanups).toBe(2);
+    await vi.waitFor(() => expect(cleanups).toBe(2));
     expect(countMountedComponents(document)).toBe(0);
     expect(first.querySelector("[data-sk-ready]")).toBeNull();
 

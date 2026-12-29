@@ -34,7 +34,12 @@ pnpm check:gates    # the browser gates, about 19 minutes
 pnpm check:all      # both, and what CI runs on a pull request
 ```
 
-`--concurrency=1` is not decoration. In parallel this check has intermittent timeouts in this repo.
+These run ONE AT A TIME on your machine, whichever clone, worktree or session starts them: the second one
+says what it is waiting for (`scripts/heavy.ts`). Two at once only make each other time out. Locally they
+also use two Vitest workers per package and two browsers, so the machine stays usable; CI uses all it has.
+
+- `VITEST_MAX_WORKERS=6 pnpm check`: more workers, when you are not using the machine.
+- `SK_HEAVY=off pnpm check`: skip the queue.
 
 Turbo caches by content hash, so a second `pnpm check` with nothing changed is about 40ms and only
 the packages you actually touched re-run. If you need to defeat that deliberately, `--force`.

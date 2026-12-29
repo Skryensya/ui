@@ -1,5 +1,8 @@
 import { defineConfig } from "vitest/config";
 
+/* The variable beats `maxWorkers` below, and `pnpm check` sets it (scripts/heavy.ts): these files must stay alone. */
+delete process.env.VITEST_MAX_WORKERS;
+
 export default defineConfig({
   test: {
     include: ["src/**/*.test.ts"],

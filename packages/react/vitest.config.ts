@@ -1,8 +1,11 @@
 import { configDefaults, defineConfig } from "vitest/config";
 
+const exclude = [...configDefaults.exclude, "dist/**"];
+/** Hides `window` to render as a server does, which a VM context does not allow. */
+const ownProcess = ["src/portal.test.tsx"];
+
 export default defineConfig({
   test: {
-    exclude: [...configDefaults.exclude, "dist/**"],
     environment: "jsdom",
     setupFiles: ["./src/test-setup.ts"],
     /*
@@ -24,5 +27,16 @@ export default defineConfig({
      * stops depending on the machine's load.
      */
     testTimeout: 15_000,
+    /*
+     * `vmForks`: every file still gets a clean jsdom, but the process that loaded jsdom is reused, instead of
+     * loading it again for each file. MEASURED on React's 115 files with two workers: 331s of CPU before,
+     * between 117s and 182s after in three runs, same tests. `isolate: false` is far cheaper still and
+     * is NOT an option: run in random order, files broke each other (14 failures in React, a different one per
+     * order in Vanilla).
+     */
+    projects: [
+      { extends: true, test: { name: "dom", pool: "vmForks", exclude: [...exclude, ...ownProcess] } },
+      { extends: true, test: { name: "own-process", include: ownProcess, exclude } },
+    ],
   },
 });

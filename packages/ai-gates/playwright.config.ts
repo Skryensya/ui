@@ -11,7 +11,7 @@ export default defineConfig({
   // Local runs only: the shared-page fixtures (fixtures.ts) already collapse most of the resource
   // cost, so this just keeps a hard ceiling on concurrent Chromium processes on a dev machine.
   // CI keeps Playwright's own default (unset here), untouched deliberately, for now.
-  workers: process.env.CI ? undefined : 4,
+  workers: process.env.CI ? undefined : 2,
   /*
    * FOUR TIMES THE DEFAULT, for the one thing here that is legitimately slow: the FIRST request to
    * the harness, which is where Vite transforms the whole module graph (every contract, both

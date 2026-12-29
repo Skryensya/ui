@@ -6,12 +6,12 @@
   "description": "Runtime gates: renders every canonical usage tree in BOTH bindings and proves they land on the same DOM (G2), plus accessibility and visual checks.",
   "scripts": {
     "check": "tsc -p tsconfig.json --noEmit && vitest run",
-    "test": "playwright test",
-    "test:quick": "playwright test src/hidden.spec.ts src/rendered.spec.ts",
+    "test": "node ../../scripts/heavy.ts playwright test",
+    "test:quick": "node ../../scripts/heavy.ts playwright test src/hidden.spec.ts src/rendered.spec.ts",
     "test:ui": "playwright test --ui",
     "heights": "node scripts/build-preview-heights.ts",
-    "test:browser": "playwright test",
-    "test:patterns": "playwright test -c patterns.config.ts",
+    "test:browser": "node ../../scripts/heavy.ts playwright test",
+    "test:patterns": "node ../../scripts/heavy.ts playwright test -c patterns.config.ts",
     "catalog:thumbs": "node scripts/catalog-thumbs.ts"
   },
   "dependencies": {
