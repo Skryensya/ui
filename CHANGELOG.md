@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.0.5](https://github.com/Skryensya/ui/compare/v0.0.4...v0.0.5) (2026-12-29)
+
+
+### Features
+
+* **contracts:** declare the events Vanilla already dispatches in five components ([5021005](https://github.com/Skryensya/ui/commit/502100537d3c4afa0d9e4d450814190d62ae59c9))
+* **eslint-plugin:** add ESLint rules and presets for apps that use the React binding ([536022d](https://github.com/Skryensya/ui/commit/536022dccdf54f5dde084020f86bc048bff4323c))
+* **menu:** add align, so a menu can line up with the end of its trigger ([af9c44d](https://github.com/Skryensya/ui/commit/af9c44d14c34659db9a60a0b40709c666d17ae88))
+* **stylelint-plugin:** check styling hooks, and let ESLint restrict a component's options ([4a94b90](https://github.com/Skryensya/ui/commit/4a94b90c68c7d368ad3a32c26e54468e2bbf5352))
+
+
+### Bug Fixes
+
+* **anchoring:** keep an open popup above later positioned controls ([f29b164](https://github.com/Skryensya/ui/commit/f29b1644e30e3232f9f692db51bcfe449f8b6f7d))
+* **anchoring:** mirror inline placements, submenus and their arrow keys in RTL ([25056df](https://github.com/Skryensya/ui/commit/25056dfec5bbfe1daf52fb4395d222a1f6d62a28))
+* **deps:** raise six packages with high or critical advisories ([4a04ae3](https://github.com/Skryensya/ui/commit/4a04ae3f24a55bf7ecf7334b138ff4f36da4c7ad))
+* **figma:** drop an empty layer whose only size is zero ([2c25624](https://github.com/Skryensya/ui/commit/2c256249aa9ac8365eb7c7fa87eaa06536d51034))
+* **kit:** give Vanilla and React the same DOM in every canonical state ([0f2f3c2](https://github.com/Skryensya/ui/commit/0f2f3c296912974730f6150b16d9ac738273e215))
+* **react:** give ids inside a portal the same value on the server and in the browser ([755e2ec](https://github.com/Skryensya/ui/commit/755e2eca85bd83bd9cf2581585e99abfab4d4562))
+
 ## [0.0.4](https://github.com/Skryensya/ui/compare/v0.0.3...v0.0.4) (2026-11-23)
 
 

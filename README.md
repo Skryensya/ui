@@ -50,9 +50,9 @@ That is what `pre-push` AND CI run, and it skips the browser gates. `pnpm check:
 alone (about 19 minutes, worth it for anything visual) and `pnpm check:all` runs both.
 
 <!-- x-release-please-start-version -->
-## Consuming 0.0.4
+## Consuming 0.0.5
 
-`0.0.4` is cut as a GitHub Release, not published to npm yet. The release assets are npm-compatible
+`0.0.5` is cut as a GitHub Release, not published to npm yet. The release assets are npm-compatible
 tarballs, so install the Skryensya packages you need from the release URL.
 <!-- x-release-please-end -->
 
@@ -67,7 +67,7 @@ only the icons the components use:
 
 <!-- x-release-please-start-version -->
 ```bash
-SKRYENSYA_VERSION=0.0.4
+SKRYENSYA_VERSION=0.0.5
 npx https://github.com/Skryensya/ui/releases/download/v${SKRYENSYA_VERSION}/skryensya-cli-${SKRYENSYA_VERSION}.tgz add button select --icons lucide
 ```
 <!-- x-release-please-end -->
@@ -81,7 +81,7 @@ For React:
 
 <!-- x-release-please-start-version -->
 ```bash
-SKRYENSYA_VERSION=0.0.4
+SKRYENSYA_VERSION=0.0.5
 pnpm add react react-dom \
   https://github.com/Skryensya/ui/releases/download/v${SKRYENSYA_VERSION}/skryensya-core-${SKRYENSYA_VERSION}.tgz \
   https://github.com/Skryensya/ui/releases/download/v${SKRYENSYA_VERSION}/skryensya-react-${SKRYENSYA_VERSION}.tgz
@@ -105,7 +105,7 @@ bundle:
 
 <!-- x-release-please-start-version -->
 ```bash
-SKRYENSYA_VERSION=0.0.4
+SKRYENSYA_VERSION=0.0.5
 pnpm add -D @iconify-json/lucide
 npx https://github.com/Skryensya/ui/releases/download/v${SKRYENSYA_VERSION}/skryensya-cli-${SKRYENSYA_VERSION}.tgz icons lucide
 ```
@@ -123,7 +123,7 @@ For authored HTML plus progressive enhancement:
 
 <!-- x-release-please-start-version -->
 ```bash
-SKRYENSYA_VERSION=0.0.4
+SKRYENSYA_VERSION=0.0.5
 pnpm add \
   https://github.com/Skryensya/ui/releases/download/v${SKRYENSYA_VERSION}/skryensya-core-${SKRYENSYA_VERSION}.tgz \
   https://github.com/Skryensya/ui/releases/download/v${SKRYENSYA_VERSION}/skryensya-vanilla-${SKRYENSYA_VERSION}.tgz
@@ -148,7 +148,7 @@ unmounting are in [the package's README](packages/vanilla/README.md).
 
 <!-- x-release-please-start-version -->
 ```bash
-SKRYENSYA_VERSION=0.0.4
+SKRYENSYA_VERSION=0.0.5
 pnpm add -D eslint typescript-eslint \
   https://github.com/Skryensya/ui/releases/download/v${SKRYENSYA_VERSION}/skryensya-eslint-plugin-${SKRYENSYA_VERSION}.tgz
 ```
@@ -172,7 +172,7 @@ nothing and says nothing.
 
 <!-- x-release-please-start-version -->
 ```bash
-SKRYENSYA_VERSION=0.0.4
+SKRYENSYA_VERSION=0.0.5
 pnpm add -D stylelint \
   https://github.com/Skryensya/ui/releases/download/v${SKRYENSYA_VERSION}/skryensya-stylelint-plugin-${SKRYENSYA_VERSION}.tgz
 ```

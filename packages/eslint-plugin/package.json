@@ -1,6 +1,6 @@
 {
   "name": "@skryensya/eslint-plugin",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "private": true,
   "type": "module",
   "description": "ESLint rules and presets for apps that use @skryensya/react. The rules read the kit's own contracts, so they cannot disagree with it.",
