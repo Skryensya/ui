@@ -1,6 +1,6 @@
 {
   "name": "@skryensya/stylelint-plugin",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "private": true,
   "type": "module",
   "description": "Stylelint rules for the stylesheets of apps that use skryensya/ui: a styling hook that does not exist, or that the kit writes itself, fails in silence without them.",
