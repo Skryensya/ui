@@ -16,6 +16,7 @@
  *
  * `devtools` has no build and ships source as it always has; its `exports` are left alone. `cli` is one bundled
  * file (`bin`), reads the release it belongs to from this same version, and installs that release's tarballs.
+ * `eslint-plugin` is one bundled file too, with the contract facts it checks inlined.
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -25,7 +26,7 @@ import { join, resolve } from "node:path";
 const root = resolve(import.meta.dirname, "..");
 
 /** What a release ships, in the order it builds: `core` first, the rest depend on it. */
-export const shipped = ["core", "react", "vanilla", "phone", "devtools", "cli"] as const;
+export const shipped = ["core", "react", "vanilla", "phone", "devtools", "eslint-plugin", "cli"] as const;
 
 type Condition = string | { [key: string]: Condition };
 interface Manifest {

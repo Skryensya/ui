@@ -693,6 +693,10 @@
       "types": "./src/kbd.ts",
       "default": "./src/kbd.ts"
     },
+    "./kit-roles": {
+      "types": "./src/kit-roles.ts",
+      "default": "./src/kit-roles.ts"
+    },
     "./usage-tree": {
       "types": "./src/usage-tree.ts",
       "default": "./src/usage-tree.ts"

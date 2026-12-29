@@ -1,4 +1,5 @@
 import { slotItems, slotsOf, isUsageTree, type UsageTree } from "@skryensya/core/usage-tree";
+import { KIT_ROLES } from "@skryensya/core/kit-roles";
 import { walkUsageTree } from "./usage-walk.js";
 
 /*
@@ -88,41 +89,6 @@ const isControl = (node: UsageTree): boolean =>
   node.signature === "Link" ||
   node.signature === "Tag.link" ||
   node.signature === "ListItemLink";
-
-/**
- * ARIA roles the kit already ships a component for, and the signatures that own each. A node that
- * writes one of these through `attrs` and is not one of its owners is a hand-rolled widget: it has the
- * role but none of the keyboard, focus and state the component brings. `quality.test.ts` checks every
- * owner named here is a real signature.
- */
-export const KIT_ROLES: Readonly<Record<string, readonly string[]>> = {
-  listbox: ["Listbox", "Select", "Combobox"],
-  option: ["Listbox", "Select", "Combobox"],
-  combobox: ["Combobox", "Select"],
-  menu: ["Menu"],
-  menuitem: ["Menu", "Menubar"],
-  menubar: ["Menubar"],
-  dialog: ["Dialog", "Popover"],
-  alertdialog: ["Dialog"],
-  tablist: ["Tabs"],
-  tab: ["Tabs"],
-  tabpanel: ["Tabs"],
-  switch: ["Switch"],
-  slider: ["Slider"],
-  checkbox: ["Checkbox"],
-  radiogroup: ["RadioGroup", "Segmented"],
-  radio: ["RadioGroup", "Segmented"],
-  toolbar: ["Toolbar"],
-  tree: ["TreeView"],
-  treeitem: ["TreeView"],
-  treegrid: ["Treegrid"],
-  grid: ["DataGrid"],
-  tooltip: ["Tooltip"],
-  progressbar: ["Progress"],
-  meter: ["Meter"],
-  separator: ["Separator"],
-  feed: ["Feed"],
-};
 
 /**
  * Form controls that take their name from somewhere the tree can see: a `label` slot, their own text

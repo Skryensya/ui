@@ -591,6 +591,16 @@ The dependency-free checker that reads the CSS and fails on a broken rule. It is
 tiers a system rather than three folders, every rule here is executable, not aspirational.
 _Avoid_: the linter, stylelint
 
+**The linter**:
+The ESLint plugin an app installs to check how it uses the React binding. It reads source it does not
+own, so it reports only what is written in the file. The validator checks the kit; the linter checks
+the kit's callers.
+_Avoid_: the validator, the checker
+
+**Lint preset**:
+A named set of the linter's rules with their severities: `recommended` or `strict`.
+_Avoid_: preset (unqualified: that is the Maker's), shared config, ruleset
+
 ## Maker
 
 **Maker**:

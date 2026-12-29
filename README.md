@@ -141,6 +141,31 @@ mountComponentsWithIcons(document, icons);
 
 No bundler setting is needed: the release compiles the Svelte layer it runs on.
 
+### Linting
+
+`@skryensya/eslint-plugin` checks how a React app uses the kit, with rules read from the contracts:
+
+<!-- x-release-please-start-version -->
+```bash
+SKRYENSYA_VERSION=0.0.4
+pnpm add -D eslint typescript-eslint \
+  https://github.com/Skryensya/ui/releases/download/v${SKRYENSYA_VERSION}/skryensya-eslint-plugin-${SKRYENSYA_VERSION}.tgz
+```
+<!-- x-release-please-end -->
+
+```js
+// eslint.config.js
+import skryensya from "@skryensya/eslint-plugin";
+import tseslint from "typescript-eslint";
+
+export default [
+  { files: ["**/*.{ts,tsx}"], languageOptions: { parser: tseslint.parser } },
+  ...skryensya.configs.recommended, // or .strict
+];
+```
+
+The rules and the presets are in [its README](packages/eslint-plugin/README.md).
+
 Optional packages use the same release URL pattern: `skryensya-phone-<version>.tgz` and
 `skryensya-devtools-<version>.tgz`.
 
@@ -159,6 +184,7 @@ report. The command above serves the same site locally.
 | [`@skryensya/react`](packages/react) | React components rendering the same markup contract. |
 | [`@skryensya/editor`](packages/editor) | The ProseMirror engine behind the Editor contract: schema, commands, keymap, serialization. |
 | [`@skryensya/devtools`](packages/devtools) | Optional runtime debug overlay: hit-area visualization and inspection aids. |
+| [`@skryensya/eslint-plugin`](packages/eslint-plugin) | ESLint rules and presets for apps that use the React binding, read from the contracts ([ADR-0041](docs/decisions/0041-the-linter-reads-the-contract-and-reports-only-what-it-can-see.md)). |
 | [`@skryensya/phone`](packages/phone) | The numbering plans behind Input's phone format: `libphonenumber-js` wrapped as a registrable plan. Optional; installs from the release like the rest. |
 
 ### Tooling

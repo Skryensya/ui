@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { snippets } from "@skryensya/examples";
 import type { UsageTree } from "@skryensya/core/usage-tree";
-import { KIT_ROLES, reviewTree } from "./quality.js";
+import { KIT_ROLES } from "@skryensya/core/kit-roles";
+import { reviewTree } from "./quality.js";
 import manifest from "../../../artifacts/ai-manifest.json" with { type: "json" };
 import { validateUsageTree } from "./validate.js";
 
