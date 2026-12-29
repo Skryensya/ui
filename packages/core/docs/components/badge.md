@@ -50,6 +50,8 @@ export function BadgeExample() {
   data-appearance="plain"
   data-tone="danger"
   data-size="md"
+  title="3"
+  data-single-digit
 >
   3
 </span>

@@ -277,11 +277,12 @@ export function Button(allProps: (ButtonProps & { pressed?: boolean; loading?: b
           overlay spinner this replaced (see button.css). */}
       <span className={buttonParts.label}>{children}</span>
       {post != null ? <span className={buttonParts.post}>{post}</span> : null}
-      {/* Always in the DOM, like `pre`/`post`'s own `[data-loading]`-gated sibling: see button.css.
-          No `data-size`: button.css sizes it off the host's own, the same tiers `.sk-icon` uses. */}
-      <span aria-hidden="true" className={`${buttonParts.loader} sk-loader`} />
+      {/* Always in an action's DOM, like `pre`/`post`'s own `[data-loading]`-gated sibling: see button.css.
+          Never in a link's: `Button.navigation` has no `loading`. No `data-size`: button.css sizes it off
+          the host's own, the same tiers `.sk-icon` uses. */}
+      {props.href === undefined ? <span aria-hidden="true" className={`${buttonParts.loader} sk-loader`} /> : null}
       {/* Only rendered when `loadingText` is given; the plain label above keeps showing otherwise. */}
-      {loadingText != null ? <span className={buttonParts.loadingLabel}>{loadingText}</span> : null}
+      {props.href === undefined && loadingText != null ? <span className={buttonParts.loadingLabel}>{loadingText}</span> : null}
     </>
   );
 

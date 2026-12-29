@@ -162,6 +162,19 @@ async function shapeOf(
      * tag names and text are read here, so a detached clone says exactly the same thing.
      */
     const host = live.cloneNode(true) as HTMLElement;
+
+    /*
+     * A CLOSED SELECT'S ROWS ARE NOT COMPARED HERE. React windows the list, so while it is closed there
+     * is no viewport and no row, only the spacer that holds the scroll height; authored markup carries
+     * every row, because it has to work before any script. Neither is wrong. `select-rows.spec.ts` opens
+     * both and compares the rows themselves, so this drops nothing from the suite.
+     */
+    for (const list of host.querySelectorAll<HTMLElement>('[data-scope="select"][role="listbox"]')) {
+      for (const row of [...list.children])
+        if (row.getAttribute("role") === "option" || (row.getAttribute("aria-hidden") === "true" && row.getAttribute("style")?.includes("height"))) row.remove();
+      list.style.removeProperty("position");
+      if (!list.getAttribute("style")) list.removeAttribute("style");
+    }
     const ids = new Map<string, number>();
     const anchorNames = new Map<string, number>();
 

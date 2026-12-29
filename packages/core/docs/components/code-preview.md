@@ -60,6 +60,7 @@ export function CodePreviewExample() {
   data-sk-code-preview-collapsible
   data-sk-code-preview-lines="48"
   data-sk-code-preview-preview-lines="8"
+  data-sk-code-preview-expanded="false"
 >
   <div class="sk-code-preview__label">
     <span class="sk-code-preview__meta">

@@ -175,6 +175,8 @@ export const codePreviewContract = {
         element: "div",
         part: "root",
         host: true,
+        // Collapsed from the first paint: the height clamp reads this attribute, and no script has run yet.
+        attrsWhen: [{ option: "collapsible", given: true, attrs: { [codePreviewAttrs.expanded]: "false" } }],
         children: [
           {
             element: "div",
@@ -274,6 +276,8 @@ export const codePreviewContract = {
         element: "div",
         part: "root",
         host: true,
+        // Collapsed from the first paint: the height clamp reads this attribute, and no script has run yet.
+        attrsWhen: [{ option: "collapsible", given: true, attrs: { [codePreviewAttrs.expanded]: "false" } }],
         attrs: { "data-sk-code-preview-density": "condensed" },
         children: [
           {

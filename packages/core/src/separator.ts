@@ -135,7 +135,7 @@ export const separatorContract = {
         labelledBySlot: "children",
         children: [
           { element: "span", part: "rule", attrs: { "aria-hidden": "true" } },
-          { element: "span", part: "label", slot: "children", whenGiven: "children" },
+          { element: "span", part: "label", slot: "children", whenGiven: "children", attrsFromSlot: { title: "children" } },
           { element: "span", part: "rule", attrs: { "aria-hidden": "true" }, whenGiven: "children" },
         ],
       },

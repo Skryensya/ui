@@ -148,6 +148,7 @@ export const tagContract = {
       template: {
         element: "span",
         part: "root",
+        attrsFromSlot: { title: "children" },
         host: true,
         children: [
           { element: "span", part: "label", slot: "children" },
@@ -194,6 +195,7 @@ export const tagContract = {
       template: {
         element: "a",
         part: "root",
+        attrsFromSlot: { title: "children" },
         also: ["sk-interactive"],
         host: true,
         children: [{ element: "span", part: "label", slot: "children" }],
@@ -220,6 +222,7 @@ export const tagContract = {
       template: {
         element: "button",
         part: "root",
+        attrsFromSlot: { title: "children" },
         also: ["sk-interactive"],
         host: true,
         attrs: { type: "button" },

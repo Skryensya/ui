@@ -70,7 +70,11 @@ export function NavListExample() {
     </button>
     <ul class="sk-nav-list__list" data-sk-nav-list-group-list role="list">
       <li class="sk-nav-list__item">
-        <a class="sk-nav-list__link sk-interactive" href="/">
+        <a
+          class="sk-nav-list__link sk-interactive"
+          href="/"
+          title="Inicio"
+        >
           <span class="sk-nav-list__label">Inicio</span>
         </a>
       </li>

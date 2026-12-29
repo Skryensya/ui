@@ -379,7 +379,7 @@ export const windowContract = {
                         part: "header",
                         mount: windowAttrs.header,
                         children: [
-                          { element: "h2", part: "title", mount: windowAttrs.title, slot: "title" },
+                          { element: "h2", part: "title", mount: windowAttrs.title, slot: "title", attrsFromSlot: { title: "title" } },
                           {
                             element: "div",
                             part: "controls",

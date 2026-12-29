@@ -375,8 +375,10 @@ export const tagsInputContract = {
                 mount: tagsInputAttrs.clear,
                 attrs: {
                   type: "button",
+                  "data-appearance": "plain",
                   "data-icon-only": "",
                   "data-size": "xs",
+                  "data-tone": "neutral",
                   "data-variant": "ghost",
                 },
                 children: [{ element: "span", attrs: { "data-sk-icon": "close", "data-sk-icon-size": "sm" } }],

@@ -176,3 +176,18 @@ describe("CodePreview opt-in enhancer", () => {
     expect(toggle.getAttribute("aria-controls")).toBe(viewport.id);
   });
 });
+
+describe("CodePreview authored without its expanded state", () => {
+  it("starts collapsed, which is what the height clamp reads", () => {
+    document.body.innerHTML = `<div class="sk-code-preview" data-sk-code-preview data-sk-code-preview-collapsible>
+      <div class="sk-code-preview__preview"><div class="sk-code-preview__viewport" id="code">x</div></div>
+      <div data-sk-code-preview-more><button type="button" data-sk-code-preview-toggle aria-label="Show all">
+        <span data-sk-code-preview-toggle-label>Show all</span></button></div>
+    </div>`;
+    mountCodePreview(document);
+    const root = document.querySelector("[data-sk-code-preview]")!;
+    expect(root.getAttribute("data-sk-code-preview-expanded")).toBe("false");
+    root.querySelector("button")!.click();
+    expect(root.getAttribute("data-sk-code-preview-expanded")).toBe("true");
+  });
+});

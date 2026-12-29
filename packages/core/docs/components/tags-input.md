@@ -175,8 +175,10 @@ export const defaultValue = ["react", "svelte"];
       class="sk-tags-input__clear sk-button sk-interactive"
       data-sk-tags-input-clear
       type="button"
+      data-appearance="plain"
       data-icon-only
       data-size="xs"
+      data-tone="neutral"
       data-variant="ghost"
     >
       <span data-sk-icon="close" data-sk-icon-size="sm"></span>

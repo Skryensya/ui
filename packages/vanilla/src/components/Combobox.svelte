@@ -92,7 +92,7 @@
   }
   if (selectedItemsEl) {
     selectedItemsEl.setAttribute("role", "list");
-    selectedItemsEl.setAttribute("aria-label", root.dataset.selectedLabel ?? "Valores seleccionados");
+    selectedItemsEl.setAttribute("aria-label", root.dataset.selectedLabel ?? "Selected values");
   }
 
   let emptyEl = root.querySelector<HTMLElement>(selector.empty);
@@ -100,7 +100,7 @@
     emptyEl = document.createElement("div");
     emptyEl.className = comboboxParts.empty;
     emptyEl.setAttribute("data-sk-combobox-empty", "");
-    emptyEl.textContent = root.dataset.emptyLabel ?? "Sin resultados";
+    emptyEl.textContent = root.dataset.emptyLabel ?? "No results.";
     content.append(emptyEl);
   }
   emptyEl?.setAttribute("role", "presentation");
@@ -123,15 +123,15 @@
   ]
     .filter(Boolean)
     .join(" ");
-  const triggerLabel = trigger?.getAttribute("aria-label") || root.dataset.triggerLabel || "Mostrar opciones";
+  const triggerLabel = trigger?.getAttribute("aria-label") || root.dataset.triggerLabel || "Show options";
   const clearLabel =
-    clear?.getAttribute("aria-label") || root.dataset.clearLabel || (clear ? nameText(clear) : "") || "Limpiar selección";
+    clear?.getAttribute("aria-label") || root.dataset.clearLabel || (clear ? nameText(clear) : "") || "Clear selection";
   const resultText = (count: number) => {
-    if (count === 0) return emptyEl?.textContent?.trim() || "Sin resultados";
+    if (count === 0) return emptyEl?.textContent?.trim() || "No results.";
     const template = count === 1 ? (root.dataset.resultLabel ?? "1 resultado disponible") : (root.dataset.resultsLabel ?? "{count} resultados disponibles");
     return fromTemplate(template, { count: String(count) });
   };
-  const removeText = (item: ComboboxItem) => fromTemplate(root.dataset.removeLabel ?? "Quitar {label}", { label: item.label });
+  const removeText = (item: ComboboxItem) => fromTemplate(root.dataset.removeLabel ?? "Remove {label}", { label: item.label });
 
   type Authored = {
     node: HTMLElement;

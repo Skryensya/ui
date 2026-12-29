@@ -7,7 +7,7 @@ import {
 } from "@skryensya/core/tags-input";
 import { normalizeProps, useMachine } from "@zag-js/react";
 import { useId, useRef } from "react";
-import { Button } from "./button.js";
+import { BareButton } from "./bare-button.js";
 import { Icon } from "./icon.js";
 
 /* Derived, never restated: the defaults live in the contract. */
@@ -151,7 +151,7 @@ export function TagsInput({
                       {tag}
                     </span>
                     {/* A real Button, like Tag's own remove control: state layer, focus ring, hit target. */}
-                    <Button
+                    <BareButton
                       {...api.getItemDeleteTriggerProps(item)}
                       aria-label={removeLabel}
                       className={`${tagsInputParts.remove} ${tagParts.remove}`}
@@ -160,7 +160,7 @@ export function TagsInput({
                       variant="ghost"
                     >
                       <Icon name="close" />
-                    </Button>
+                    </BareButton>
                   </span>
                   <input {...api.getItemInputProps(item)} className={tagsInputParts.itemInput} />
                 </span>
@@ -178,7 +178,7 @@ export function TagsInput({
         </div>
         {/* Clears every tag at once, the same system-owned Button + Icon realization Combobox's own
             clear is. Zag hides it for us: no tags, nothing to clear. */}
-        <Button
+        <BareButton
           {...api.getClearTriggerProps()}
           className={tagsInputParts.clear}
           iconOnly
@@ -186,7 +186,7 @@ export function TagsInput({
           variant="ghost"
         >
           <Icon name="close" size="sm" />
-        </Button>
+        </BareButton>
       </div>
       <input {...api.getHiddenInputProps()} className={tagsInputParts.hidden} />
     </div>

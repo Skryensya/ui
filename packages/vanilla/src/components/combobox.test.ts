@@ -197,3 +197,11 @@ describe("Combobox Vanilla events", () => {
     expect(JSON.stringify(chosen.mock.calls[0]![0])).toContain("chile");
   });
 });
+
+describe("Combobox Vanilla default labels", () => {
+  it("speaks English until the page says otherwise, like React", () => {
+    const root = mount(markup);
+    expect(root.querySelector("[data-sk-combobox-trigger]")!.getAttribute("aria-label")).toBe("Show options");
+    expect(root.querySelector("[data-sk-combobox-clear]")!.getAttribute("aria-label")).toBe("Clear selection");
+  });
+});

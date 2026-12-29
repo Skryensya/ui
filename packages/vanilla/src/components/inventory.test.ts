@@ -183,7 +183,7 @@ describe("expanded Vanilla inventory", () => {
     expect(selected.textContent).toContain("Dominica");
     expect(selected.textContent).toContain("Argentina");
     const remove = selected.querySelector<HTMLButtonElement>(
-      '[aria-label="Quitar Argentina"]',
+      '[aria-label="Remove Argentina"]',
     )!;
     expect(remove.classList.contains("sk-button")).toBe(true);
     expect(remove.classList.contains("sk-interactive")).toBe(true);

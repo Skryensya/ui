@@ -8,6 +8,14 @@ entries:
   - date: 2026-12-29
     kind: bugfix
     es:
+      title: "La flecha se ubica sobre su trigger en Vanilla"
+      body: "Al HTML de la flecha le faltaba <code>data-part=\"arrow\"</code>, que es como se la encuentra para moverla. Agrégalo si escribiste ese HTML a mano."
+    en:
+      title: "The arrow lines up with its trigger in Vanilla"
+      body: "The arrow's markup was missing <code>data-part=\"arrow\"</code>, which is how it is found and moved. Add it if you wrote that markup by hand."
+  - date: 2026-12-29
+    kind: bugfix
+    es:
       title: "inline-start e inline-end se invierten en RTL"
       body: "<code>inline-start</code> abría siempre a la izquierda e <code>inline-end</code> a la derecha. Ahora siguen la dirección del texto, como dice su nombre."
     en:

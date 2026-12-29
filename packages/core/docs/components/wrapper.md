@@ -112,6 +112,7 @@ export function WrapperExample() {
           data-appearance="plain"
           data-tone="neutral"
           data-size="md"
+          title="Uno"
         >
           Uno
         </span>
@@ -120,6 +121,7 @@ export function WrapperExample() {
           data-appearance="plain"
           data-tone="neutral"
           data-size="md"
+          title="Dos"
         >
           Dos
         </span>

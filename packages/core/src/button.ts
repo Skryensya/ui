@@ -329,7 +329,8 @@ export const buttonContract = {
         host: true,
         children: [
           { element: "span", part: "pre", whenGiven: "pre", slot: "pre" },
-          { slot: "children" },
+          // The same label the action wraps: inside a ButtonGroup it is what ellipsizes. No loader, a link does not wait.
+          { element: "span", part: "label", slot: "children" },
           { element: "span", part: "post", whenGiven: "post", slot: "post" },
         ],
       },

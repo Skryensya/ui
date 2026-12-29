@@ -1,3 +1,4 @@
+import { buttonParts } from "@skryensya/core/button";
 import { calendarContract } from "@skryensya/core/calendar";
 import type { SignatureOptionsOf } from "@skryensya/core/contract";
 import {
@@ -19,7 +20,7 @@ import {
 import { datePicker } from "@skryensya/core/machines";
 import { normalizeProps, useMachine, type PropTypes } from "@zag-js/react";
 import { useId, useRef, type MouseEvent, type ReactNode } from "react";
-import { Button } from "./button.js";
+import { BareButton } from "./bare-button.js";
 import { Icon } from "./icon.js";
 
 /* Derived, never restated: the default lives in the contract. */
@@ -113,7 +114,7 @@ export function CalendarBody({
     <>
       {(api.view !== "day" || api.numOfMonths === 1) && (
       <div className={calendarParts.header}>
-        <Button
+        <BareButton
           {...api.getPrevTriggerProps()}
           className={calendarParts.previous}
           iconOnly
@@ -121,20 +122,20 @@ export function CalendarBody({
           variant="ghost"
         >
           {previousIcon ?? <Icon name="chevron-left" size="sm" />}
-        </Button>
+        </BareButton>
         {api.selectionMode === "range" ? (
           <span className={calendarParts.monthTitle}>{headingLabel}</span>
         ) : (
-        <Button
+        <BareButton
           {...viewTriggerProps}
           className={calendarParts.viewTrigger}
           size="sm"
           variant="ghost"
-          post={viewIcon ?? <Icon name="chevron-down" size="sm" />}
         >
-          {headingLabel}
-        </Button>
-        )}        <Button
+          <span className={buttonParts.label}>{headingLabel}</span>
+          <span className={buttonParts.post}>{viewIcon ?? <Icon name="chevron-down" size="sm" />}</span>
+        </BareButton>
+        )}        <BareButton
           {...api.getNextTriggerProps()}
           className={calendarParts.next}
           iconOnly
@@ -142,7 +143,7 @@ export function CalendarBody({
           variant="ghost"
         >
           {nextIcon ?? <Icon name="chevron-right" size="sm" />}
-        </Button>
+        </BareButton>
       </div>
       )}
 
@@ -159,9 +160,9 @@ export function CalendarBody({
                 <caption className={calendarParts.heading}>
                   <div className={calendarParts.header}>
                     {month.index === 0 ? (
-                      <Button {...api.getPrevTriggerProps()} className={calendarParts.previous} iconOnly size="sm" variant="ghost">
+                      <BareButton {...api.getPrevTriggerProps()} className={calendarParts.previous} iconOnly size="sm" variant="ghost">
                         {previousIcon ?? <Icon name="chevron-left" size="sm" />}
-                      </Button>
+                      </BareButton>
                     ) : <span aria-hidden="true" />}
                     {api.selectionMode === "range" ? (
                       <span className={calendarParts.monthTitle}>
@@ -169,26 +170,28 @@ export function CalendarBody({
                         <span className={calendarParts.year}>{month.yearLabel}</span>
                       </span>
                     ) : (
-                    <Button
+                    <BareButton
                       {...defaultViewTriggerProps}
                       id={month.index === 0 ? defaultViewTriggerProps.id : `${defaultViewTriggerProps.id}-${month.index}`}
                       className={calendarParts.viewTrigger}
                       size="sm"
                       variant="ghost"
-                      post={viewIcon ?? <Icon name="chevron-down" size="sm" />}
                       onClick={() => {
                         api.setFocusedValue(month.visibleRange.start);
                         api.setView("month");
                       }}
                     >
-                      {month.monthLabel}
-                      <span className={calendarParts.year}>{month.yearLabel}</span>
-                    </Button>
+                      <span className={buttonParts.label}>
+                        {month.monthLabel}
+                        <span className={calendarParts.year}>{month.yearLabel}</span>
+                      </span>
+                      <span className={buttonParts.post}>{viewIcon ?? <Icon name="chevron-down" size="sm" />}</span>
+                    </BareButton>
                     )}
                     {month.index === api.numOfMonths - 1 ? (
-                      <Button {...api.getNextTriggerProps()} className={calendarParts.next} iconOnly size="sm" variant="ghost">
+                      <BareButton {...api.getNextTriggerProps()} className={calendarParts.next} iconOnly size="sm" variant="ghost">
                         {nextIcon ?? <Icon name="chevron-right" size="sm" />}
-                      </Button>
+                      </BareButton>
                     ) : <span aria-hidden="true" />}
                   </div>
                 </caption>
@@ -211,7 +214,7 @@ export function CalendarBody({
                       const outside = api.getDayTableCellState(props).outsideRange;
                       return (
                         <td {...api.getDayTableCellProps(props)} className={calendarParts.cell} key={day.toString()}>
-                            <Button
+                            <BareButton
                               {...triggerProps}
                               id={api.numOfMonths > 1 && outside ? undefined : triggerProps.id}
                               className={calendarParts.cellTrigger}
@@ -220,7 +223,7 @@ export function CalendarBody({
                               variant="ghost"
                             >
                               {day.day}
-                            </Button>
+                            </BareButton>
                         </td>
                       );
                     })}
@@ -247,7 +250,7 @@ export function CalendarBody({
                     className={calendarParts.cell}
                     key={month.value}
                   >
-                    <Button
+                    <BareButton
                       {...api.getMonthTableCellTriggerProps({ value: month.value })}
                       className={calendarParts.cellTrigger}
                       disabled={month.disabled}
@@ -255,7 +258,7 @@ export function CalendarBody({
                       variant="ghost"
                     >
                       {month.label}
-                    </Button>
+                    </BareButton>
                   </td>
                 ))}
               </tr>
@@ -279,7 +282,7 @@ export function CalendarBody({
                     className={calendarParts.cell}
                     key={year.value}
                   >
-                    <Button
+                    <BareButton
                       {...api.getYearTableCellTriggerProps({ value: year.value })}
                       className={calendarParts.cellTrigger}
                       disabled={year.disabled}
@@ -287,7 +290,7 @@ export function CalendarBody({
                       variant="ghost"
                     >
                       {year.label}
-                    </Button>
+                    </BareButton>
                   </td>
                 ))}
               </tr>

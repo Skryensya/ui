@@ -82,7 +82,7 @@ export function DialogExample() {
       </button>
     </form>
   </header>
-  <div class="sk-dialog__body" id="sk-form-field-body">
+  <div class="sk-dialog__body">
     Esto quita las tres réplicas y no se puede deshacer.
   </div>
 </dialog>

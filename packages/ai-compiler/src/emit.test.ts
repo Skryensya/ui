@@ -76,7 +76,7 @@ describe("emitMarkup", () => {
 
   it("switches host on the discriminant, and drops nothing else", () => {
     expect(normalize(emitMarkup(docsLink))).toBe(
-      '<a class="sk-button sk-interactive" data-sk-button data-variant="solid" data-tone="accent" data-appearance="plain" data-size="md" href="/docs">Documentación</a>',
+      '<a class="sk-button sk-interactive" data-sk-button data-variant="solid" data-tone="accent" data-appearance="plain" data-size="md" href="/docs"><span class="sk-button__label">Documentación</span></a>',
     );
   });
 
@@ -102,12 +102,12 @@ describe("emitMarkup", () => {
           <div class="sk-nav-list__group-label" id="espacio">Espacio</div>
           <ul class="sk-nav-list__list" role="list" aria-labelledby="espacio">
             <li class="sk-nav-list__item">
-              <a class="sk-nav-list__link sk-interactive" href="/" aria-current="page">
+              <a class="sk-nav-list__link sk-interactive" href="/" aria-current="page" title="Inicio">
                 <span class="sk-nav-list__label">Inicio</span>
               </a>
             </li>
             <li class="sk-nav-list__item">
-              <a class="sk-nav-list__link sk-interactive" href="/reportes">
+              <a class="sk-nav-list__link sk-interactive" href="/reportes" title="Reportes">
                 <span class="sk-nav-list__label">Reportes</span>
                 <span class="sk-nav-list__trailing">12</span>
               </a>
@@ -343,7 +343,7 @@ describe("emitMarkup", () => {
         '  data-size="md"',
         '  href="/docs"',
         ">",
-        "  Documentación",
+        '  <span class="sk-button__label">Documentación</span>',
         "</a>",
       ].join("\n"),
     );
@@ -907,5 +907,36 @@ describe("a string option that contains a quote", () => {
     } as never);
 
     expect(source).toContain('tone="accent"');
+  });
+});
+
+describe("markup the contract derives from a slot", () => {
+  const badge = (children: string): UsageTree => ({ contract: "badge", signature: "Badge", slots: { children } });
+
+  it("repeats plain text in `title`, and marks a single digit", () => {
+    expect(emitMarkup(badge("3"))).toMatch(/title="3".*data-single-digit/s);
+    expect(emitMarkup(badge("12"))).toContain('title="12"');
+    expect(emitMarkup(badge("12"))).not.toContain("data-single-digit");
+  });
+
+  const button = (label: string): UsageTree => ({ contract: "button", signature: "Button.action", slots: { children: label } });
+  const divider: UsageTree = { contract: "button-group", signature: "ButtonGroupSeparator" };
+  const group = (children: UsageTree[], separator?: string): UsageTree => ({
+    contract: "button-group",
+    signature: "ButtonGroup",
+    options: separator ? { separator } : {},
+    slots: { children },
+  });
+  const dividers = (tree: UsageTree) => emitMarkup(tree).split("sk-button-group__separator").length - 1;
+
+  it("puts ButtonGroup's default divider between each pair, and only for `inset`", () => {
+    const three = [button("A"), button("B"), button("C")];
+    expect(dividers(group(three))).toBe(2);
+    expect(dividers(group(three, "full"))).toBe(0);
+    expect(dividers(group([button("A")]))).toBe(0);
+  });
+
+  it("adds none beside a divider the author placed", () => {
+    expect(dividers(group([button("A"), divider, button("B"), button("C")]))).toBe(2);
   });
 });

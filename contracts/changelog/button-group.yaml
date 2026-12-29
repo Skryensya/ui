@@ -5,6 +5,14 @@
 # hash.
 surface: "336c63bbe1de17cb"
 entries:
+  - date: 2026-12-29
+    kind: bugfix
+    es:
+      title: "El divisor por defecto también está en el HTML de Vanilla"
+      body: "<code>separator=\"inset\"</code> es el valor por defecto, pero solo React dibujaba la línea entre los controles. Ahora el HTML generado trae un <code>sk-button-group__separator</code> entre cada par."
+    en:
+      title: "The default divider is in the Vanilla markup too"
+      body: "<code>separator=\"inset\"</code> is the default, but only React drew the line between controls. The generated markup now has a <code>sk-button-group__separator</code> between each pair."
   - date: 2026-10-25
     kind: breaking
     es:

@@ -375,6 +375,24 @@
     ],
     "badge": [
       {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "The markup of Badge now repeats its text in <code>title</code>, as React already did. A single digit is also drawn as a circle.",
+              "title": "Cut-off text can be read in full in Vanilla"
+            },
+            "es": {
+              "body": "El HTML de Badge ahora repite su texto en <code>title</code>, como ya hacía React. Un solo dígito también se dibuja como círculo.",
+              "title": "El texto recortado se puede leer completo en Vanilla"
+            },
+            "kind": "bugfix"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
+      {
         "date": "2026-11-23",
         "entries": [
           {
@@ -571,6 +589,24 @@
     ],
     "button": [
       {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "In both bindings the text sits in <code>sk-button__label</code>, so it ellipsizes inside a ButtonGroup. React stops drawing a loader a link never shows.",
+              "title": "A link Button wraps its text and no longer carries the loader"
+            },
+            "es": {
+              "body": "En los dos bindings el texto va en <code>sk-button__label</code>, así se recorta con puntos suspensivos dentro de un ButtonGroup. React deja de dibujar un loader que un enlace nunca muestra.",
+              "title": "Un enlace con forma de botón envuelve su texto y ya no trae el loader"
+            },
+            "kind": "bugfix"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
+      {
         "date": "2026-10-28",
         "entries": [
           {
@@ -671,6 +707,24 @@
       }
     ],
     "button-group": [
+      {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "<code>separator=\"inset\"</code> is the default, but only React drew the line between controls. The generated markup now has a <code>sk-button-group__separator</code> between each pair.",
+              "title": "The default divider is in the Vanilla markup too"
+            },
+            "es": {
+              "body": "<code>separator=\"inset\"</code> es el valor por defecto, pero solo React dibujaba la línea entre los controles. Ahora el HTML generado trae un <code>sk-button-group__separator</code> entre cada par.",
+              "title": "El divisor por defecto también está en el HTML de Vanilla"
+            },
+            "kind": "bugfix"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
       {
         "date": "2026-10-28",
         "entries": [
@@ -1258,6 +1312,24 @@
     ],
     "code-preview": [
       {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "Without <code>data-sk-code-preview-expanded</code> in the markup it showed in full, and the first click only changed the button's label.",
+              "title": "In Vanilla, a collapsible block starts collapsed"
+            },
+            "es": {
+              "body": "Sin <code>data-sk-code-preview-expanded</code> en el HTML, se veía completo y el primer clic solo cambiaba el texto del botón.",
+              "title": "En Vanilla, un bloque colapsable empieza colapsado"
+            },
+            "kind": "bugfix"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
+      {
         "date": "2026-10-28",
         "entries": [
           {
@@ -1327,6 +1399,24 @@
       }
     ],
     "color-picker": [
+      {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "The markup of ColorPicker's value now repeats its text in <code>title</code>, as React already did.",
+              "title": "Cut-off text can be read in full in Vanilla"
+            },
+            "es": {
+              "body": "El HTML de el valor de ColorPicker ahora repite su texto en <code>title</code>, como ya hacía React.",
+              "title": "El texto recortado se puede leer completo en Vanilla"
+            },
+            "kind": "bugfix"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
       {
         "date": "2026-11-23",
         "entries": [
@@ -1419,6 +1509,24 @@
       }
     ],
     "combobox": [
+      {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "The change of 20 November only reached React. Vanilla now also says No results., Clear selection, Show options, Selected values and Remove <item>.",
+              "title": "The default labels are in English in Vanilla too"
+            },
+            "es": {
+              "body": "El cambio del 20 de noviembre solo llegó a React. Vanilla ahora también dice No results., Clear selection, Show options, Selected values y Remove <ítem>.",
+              "title": "Los textos por defecto también están en inglés en Vanilla"
+            },
+            "kind": "bugfix"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
       {
         "date": "2026-11-23",
         "entries": [
@@ -3072,6 +3180,24 @@
     ],
     "listbox": [
       {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "The markup of each Listbox option now repeats its text in <code>title</code>, as React already did.",
+              "title": "Cut-off text can be read in full in Vanilla"
+            },
+            "es": {
+              "body": "El HTML de cada opción de Listbox ahora repite su texto en <code>title</code>, como ya hacía React.",
+              "title": "El texto recortado se puede leer completo en Vanilla"
+            },
+            "kind": "bugfix"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
+      {
         "date": "2026-10-28",
         "entries": [
           {
@@ -3727,6 +3853,24 @@
     ],
     "nav-list": [
       {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "The markup of NavListLink now repeats its text in <code>title</code>, as React already did.",
+              "title": "Cut-off text can be read in full in Vanilla"
+            },
+            "es": {
+              "body": "El HTML de NavListLink ahora repite su texto en <code>title</code>, como ya hacía React.",
+              "title": "El texto recortado se puede leer completo en Vanilla"
+            },
+            "kind": "bugfix"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
+      {
         "date": "2026-11-23",
         "entries": [
           {
@@ -4143,6 +4287,18 @@
       {
         "date": null,
         "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "The arrow's markup was missing <code>data-part=\"arrow\"</code>, which is how it is found and moved. Add it if you wrote that markup by hand.",
+              "title": "The arrow lines up with its trigger in Vanilla"
+            },
+            "es": {
+              "body": "Al HTML de la flecha le faltaba <code>data-part=\"arrow\"</code>, que es como se la encuentra para moverla. Agrégalo si escribiste ese HTML a mano.",
+              "title": "La flecha se ubica sobre su trigger en Vanilla"
+            },
+            "kind": "bugfix"
+          },
           {
             "date": "2026-12-29",
             "en": {
@@ -5004,6 +5160,24 @@
     ],
     "separator": [
       {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "The markup of LabelledSeparator now repeats its text in <code>title</code>, as React already did.",
+              "title": "Cut-off text can be read in full in Vanilla"
+            },
+            "es": {
+              "body": "El HTML de LabelledSeparator ahora repite su texto en <code>title</code>, como ya hacía React.",
+              "title": "El texto recortado se puede leer completo en Vanilla"
+            },
+            "kind": "bugfix"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
+      {
         "date": "2026-10-28",
         "entries": [
           {
@@ -5171,6 +5345,24 @@
       }
     ],
     "slider": [
+      {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "On a right-to-left page it behaved as left-to-right: dragging and the arrow keys ran backwards. It no longer writes <code>dir</code> on its parts.",
+              "title": "In Vanilla, Slider follows the page's direction"
+            },
+            "es": {
+              "body": "En una página de derecha a izquierda se comportaba como si fuera de izquierda a derecha: el arrastre y las flechas iban al revés. Ya no escribe <code>dir</code> en sus partes.",
+              "title": "En Vanilla, Slider sigue la dirección de la página"
+            },
+            "kind": "bugfix"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
       {
         "date": "2026-10-28",
         "entries": [
@@ -5637,6 +5829,24 @@
       }
     ],
     "tag": [
+      {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "The markup of Tag now repeats its text in <code>title</code>, as React already did.",
+              "title": "Cut-off text can be read in full in Vanilla"
+            },
+            "es": {
+              "body": "El HTML de Tag ahora repite su texto en <code>title</code>, como ya hacía React.",
+              "title": "El texto recortado se puede leer completo en Vanilla"
+            },
+            "kind": "bugfix"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
       {
         "date": "2026-10-28",
         "entries": [
@@ -6385,6 +6595,24 @@
       }
     ],
     "window": [
+      {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "The markup of Window's title bar now repeats its text in <code>title</code>, as React already did.",
+              "title": "Cut-off text can be read in full in Vanilla"
+            },
+            "es": {
+              "body": "El HTML de la barra de título de Window ahora repite su texto en <code>title</code>, como ya hacía React.",
+              "title": "El texto recortado se puede leer completo en Vanilla"
+            },
+            "kind": "bugfix"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
       {
         "date": "2026-10-28",
         "entries": [
@@ -10905,6 +11133,16 @@
             }
           },
           "template": {
+            "attrsFromSlot": {
+              "title": "children"
+            },
+            "attrsWhenSlotMatches": {
+              "attrs": {
+                "data-single-digit": ""
+              },
+              "pattern": "^\\p{Decimal_Number}$",
+              "slot": "children"
+            },
             "element": "span",
             "host": true,
             "part": "root",
@@ -12148,6 +12386,8 @@
                 "whenGiven": "pre"
               },
               {
+                "element": "span",
+                "part": "label",
                 "slot": "children"
               },
               {
@@ -12371,7 +12611,12 @@
             "element": "div",
             "host": true,
             "part": "root",
-            "slot": "children"
+            "slot": "children",
+            "slotSeparator": {
+              "equals": "inset",
+              "option": "separator",
+              "signature": "ButtonGroupSeparator"
+            }
           }
         },
         "ButtonGroupLabel": {
@@ -16004,6 +16249,15 @@
             }
           },
           "template": {
+            "attrsWhen": [
+              {
+                "attrs": {
+                  "data-sk-code-preview-expanded": "false"
+                },
+                "given": true,
+                "option": "collapsible"
+              }
+            ],
             "children": [
               {
                 "children": [
@@ -16167,6 +16421,15 @@
             "attrs": {
               "data-sk-code-preview-density": "condensed"
             },
+            "attrsWhen": [
+              {
+                "attrs": {
+                  "data-sk-code-preview-expanded": "false"
+                },
+                "given": true,
+                "option": "collapsible"
+              }
+            ],
             "children": [
               {
                 "children": [
@@ -29378,6 +29641,9 @@
                     "also": [
                       "sk-interactive"
                     ],
+                    "attrsFromItemSlot": {
+                      "title": "label"
+                    },
                     "children": [
                       {
                         "element": "span",
@@ -33429,6 +33695,9 @@
                 "also": [
                   "sk-interactive"
                 ],
+                "attrsFromSlot": {
+                  "title": "children"
+                },
                 "children": [
                   {
                     "slot": "icon",
@@ -36109,7 +36378,8 @@
                       "sk-anchored-arrow"
                     ],
                     "attrs": {
-                      "aria-hidden": "true"
+                      "aria-hidden": "true",
+                      "data-part": "arrow"
                     },
                     "element": "span",
                     "whenGiven": "arrow"
@@ -36268,7 +36538,8 @@
                       "sk-anchored-arrow"
                     ],
                     "attrs": {
-                      "aria-hidden": "true"
+                      "aria-hidden": "true",
+                      "data-part": "arrow"
                     },
                     "element": "span",
                     "whenGiven": "arrow"
@@ -42035,6 +42306,9 @@
                 "part": "rule"
               },
               {
+                "attrsFromSlot": {
+                  "title": "children"
+                },
                 "element": "span",
                 "part": "label",
                 "slot": "children",
@@ -46751,6 +47025,9 @@
             }
           },
           "template": {
+            "attrsFromSlot": {
+              "title": "children"
+            },
             "children": [
               {
                 "element": "span",
@@ -46848,6 +47125,9 @@
             "also": [
               "sk-interactive"
             ],
+            "attrsFromSlot": {
+              "title": "children"
+            },
             "children": [
               {
                 "element": "span",
@@ -46907,6 +47187,9 @@
             ],
             "attrs": {
               "type": "button"
+            },
+            "attrsFromSlot": {
+              "title": "children"
             },
             "attrsWhen": [
               {
@@ -47399,8 +47682,10 @@
                       "sk-interactive"
                     ],
                     "attrs": {
+                      "data-appearance": "plain",
                       "data-icon-only": "",
                       "data-size": "xs",
+                      "data-tone": "neutral",
                       "data-variant": "ghost",
                       "type": "button"
                     },
@@ -54886,6 +55171,9 @@
                           {
                             "children": [
                               {
+                                "attrsFromSlot": {
+                                  "title": "title"
+                                },
                                 "element": "h2",
                                 "mount": "data-sk-window-title",
                                 "part": "title",
@@ -55275,7 +55563,7 @@
     "working": "0.0.5"
   },
   "schemaVersion": "2.3",
-  "sourceHash": "078a71681969cb8b",
+  "sourceHash": "52e32afd1030513a",
   "vocabulary": {
     "a11y": "When `when` holds, one of `requiresOneOf` must be given: an option, a raw attribute, a filled slot, or a child signature by name.",
     "atLeastOneOf": "At least one member of each group counts: a filled slot, a boolean option set to true, or an option other than its default.",

@@ -5,6 +5,14 @@
 # hash.
 surface: "55ea955bf1773367"
 entries:
+  - date: 2026-12-29
+    kind: bugfix
+    es:
+      title: "Los textos por defecto también están en inglés en Vanilla"
+      body: "El cambio del 20 de noviembre solo llegó a React. Vanilla ahora también dice No results., Clear selection, Show options, Selected values y Remove <ítem>."
+    en:
+      title: "The default labels are in English in Vanilla too"
+      body: "The change of 20 November only reached React. Vanilla now also says No results., Clear selection, Show options, Selected values and Remove <item>."
   - date: 2026-11-20
     kind: bugfix
     es:

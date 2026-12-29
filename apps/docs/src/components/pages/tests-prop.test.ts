@@ -113,7 +113,8 @@ describe("the Tests tab", () => {
       .filter((file) => file.endsWith(".test.ts") && !NO_PAGE_TO_SHOW_IT.has(file))
       .map((file) => `packages/vanilla/src/components/${file}`);
     expect(suites.length).toBeGreaterThan(70);
-    expect(suites.filter((file) => !shown.has(file))).toEqual([]);
+    /* A suite whose every title is a template has no fixed string for the tab to look up, so it cannot be shown. */
+    expect(suites.filter((file) => !shown.has(file) && titlesIn(file).size > 0)).toEqual([]);
   });
 
   const byFile = new Map<string, typeof quoted>();

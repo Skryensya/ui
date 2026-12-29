@@ -12,7 +12,7 @@ import { Portal } from "../portal.js";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { anchoredPositioning } from "@skryensya/core/anchored";
 import { anchorProps, positionerProps } from "./anchored.js";
-import { Button } from "./button.js";
+import { BareButton } from "./bare-button.js";
 import { Icon } from "./icon.js";
 const cx = (...classes: Array<string | undefined>) =>
   classes.filter(Boolean).join(" ");
@@ -326,7 +326,7 @@ export function Combobox({
                   <span className={cx(comboboxParts.selectedItemLabel, tagParts.label)} title={item.label}>
                     {item.label}
                   </span>
-                  <Button
+                  <BareButton
                     aria-label={removeLabel(item)}
                     className={cx(comboboxParts.removeTrigger, tagParts.remove)}
                     disabled={disabled || readOnly}
@@ -339,7 +339,7 @@ export function Combobox({
                     variant="ghost"
                   >
                     {removeIndicator ?? <Icon name="close" size="sm" />}
-                  </Button>
+                  </BareButton>
                 </span>
               ))}
             </div>

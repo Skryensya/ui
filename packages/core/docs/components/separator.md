@@ -50,7 +50,7 @@ export function LabelledSeparatorExample() {
   aria-labelledby="o"
 >
   <span class="sk-separator__rule" aria-hidden="true"></span>
-  <span class="sk-separator__label" id="o">o</span>
+  <span class="sk-separator__label" title="o" id="o">o</span>
   <span class="sk-separator__rule" aria-hidden="true"></span>
 </div>
 ```

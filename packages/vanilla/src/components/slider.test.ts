@@ -46,3 +46,24 @@ describe("Slider Vanilla events", () => {
     });
   });
 });
+
+describe("Slider in a right-to-left page", () => {
+  it("follows the page's direction and writes no `dir` of its own", async () => {
+    const root = markup();
+    root.removeAttribute("dir");
+    destroyMount(root);
+    document.body.dir = "rtl";
+    try {
+      mountSlider(document);
+      expect([root, ...root.querySelectorAll("[data-part]")].filter((part) => part.hasAttribute("dir"))).toEqual([]);
+      const before = Number(thumb().getAttribute("aria-valuenow"));
+      thumb().focus();
+      await vi.waitFor(() => {
+        fireEvent.keyDown(thumb(), { key: "ArrowLeft" });
+        expect(Number(thumb().getAttribute("aria-valuenow"))).toBeGreaterThan(before);
+      });
+    } finally {
+      document.body.removeAttribute("dir");
+    }
+  });
+});

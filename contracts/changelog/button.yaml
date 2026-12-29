@@ -5,6 +5,14 @@
 # hash.
 surface: "801071005151e0dd"
 entries:
+  - date: 2026-12-29
+    kind: bugfix
+    es:
+      title: "Un enlace con forma de botón envuelve su texto y ya no trae el loader"
+      body: "En los dos bindings el texto va en <code>sk-button__label</code>, así se recorta con puntos suspensivos dentro de un ButtonGroup. React deja de dibujar un loader que un enlace nunca muestra."
+    en:
+      title: "A link Button wraps its text and no longer carries the loader"
+      body: "In both bindings the text sits in <code>sk-button__label</code>, so it ellipsizes inside a ButtonGroup. React stops drawing a loader a link never shows."
   - date: 2026-10-25
     kind: breaking
     target: appearance

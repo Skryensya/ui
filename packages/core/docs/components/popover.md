@@ -88,7 +88,7 @@ export function PopoverExample() {
     aria-labelledby="plan-pro"
     aria-describedby="sk-form-field-description"
   >
-    <span class="sk-anchored-arrow" aria-hidden="true"></span>
+    <span class="sk-anchored-arrow" aria-hidden="true" data-part="arrow"></span>
     <h2 class="sk-popover__title" id="plan-pro">Plan Pro</h2>
     <p class="sk-popover__description" id="sk-form-field-description">
       Facturación mensual

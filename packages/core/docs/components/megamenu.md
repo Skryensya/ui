@@ -101,6 +101,7 @@ export function MegamenuExample() {
                 <a
                   class="sk-nav-list__link sk-interactive"
                   href="/precios"
+                  title="Precios"
                 >
                   <span class="sk-nav-list__label">Precios</span>
                 </a>
@@ -109,6 +110,7 @@ export function MegamenuExample() {
                 <a
                   class="sk-nav-list__link sk-interactive"
                   href="/integraciones"
+                  title="Integraciones"
                 >
                   <span class="sk-nav-list__label">Integraciones</span>
                 </a>
@@ -125,7 +127,11 @@ export function MegamenuExample() {
               aria-labelledby="recursos"
             >
               <li class="sk-nav-list__item">
-                <a class="sk-nav-list__link sk-interactive" href="/guias">
+                <a
+                  class="sk-nav-list__link sk-interactive"
+                  href="/guias"
+                  title="Guías"
+                >
                   <span class="sk-nav-list__label">Guías</span>
                 </a>
               </li>
@@ -133,6 +139,7 @@ export function MegamenuExample() {
                 <a
                   class="sk-nav-list__link sk-interactive"
                   href="/cambios"
+                  title="Cambios"
                 >
                   <span class="sk-nav-list__label">Cambios</span>
                 </a>

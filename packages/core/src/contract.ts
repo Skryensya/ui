@@ -517,6 +517,28 @@ export type ContractTemplate = {
    * so a truncated one still shows in full. Derived, so the two can never disagree.
    */
   readonly attrsFromItemSlot?: Readonly<Record<string, string>>;
+  /**
+   * The same copy one level UP: attributes taken from the SIGNATURE's own slot. A Badge clips rather
+   * than ellipsizes, so its `title` is the only way back to the words that were cut. Written only
+   * when the slot holds a single piece of plain text; composed content has no one string to repeat.
+   */
+  readonly attrsFromSlot?: Readonly<Record<string, string>>;
+  /**
+   * Fixed attributes this node carries when a slot's plain text matches a pattern. CSS cannot ask
+   * how long a word is, and a one-digit Badge is drawn as a circle. `pattern` is a RegExp source,
+   * tested with the `u` flag.
+   */
+  readonly attrsWhenSlotMatches?: {
+    readonly slot: string;
+    readonly pattern: string;
+    readonly attrs: Readonly<Record<string, string>>;
+  };
+  /**
+   * A signature of this same contract that stands between each pair of this node's slot items while
+   * `option` holds `equals`: ButtonGroup's inset divider. An author who already placed one at a seam
+   * gets no second one there.
+   */
+  readonly slotSeparator?: { readonly signature: string; readonly option: string; readonly equals: string };
   /** Item options written on this node. Inside a repeated node only. */
   readonly itemOptions?: readonly string[];
   /**

@@ -5,6 +5,14 @@
 # hash.
 surface: "f52b3a8b0b4a7b4f"
 entries:
+  - date: 2026-12-29
+    kind: bugfix
+    es:
+      title: "El texto recortado se puede leer completo en Vanilla"
+      body: "El HTML de la barra de título de Window ahora repite su texto en <code>title</code>, como ya hacía React."
+    en:
+      title: "Cut-off text can be read in full in Vanilla"
+      body: "The markup of Window's title bar now repeats its text in <code>title</code>, as React already did."
   - date: 2026-10-25
     kind: breaking
     target: appearance

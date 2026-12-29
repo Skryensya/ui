@@ -54,6 +54,7 @@ export function TagExample() {
   data-appearance="plain"
   data-tone="accent"
   data-removable
+  title="Diseño"
 >
   <span class="sk-tag__label">Diseño</span>
   <button
@@ -122,6 +123,7 @@ export function TagExample() {
   data-appearance="plain"
   data-tone="accent"
   href="/topics/design"
+  title="Diseño"
 >
   <span class="sk-tag__label">Diseño</span>
 </a>
@@ -178,6 +180,7 @@ export function TagExample() {
   data-appearance="plain"
   data-tone="accent"
   aria-pressed="false"
+  title="Diseño"
   type="button"
 >
   <span class="sk-tag__label">Diseño</span>

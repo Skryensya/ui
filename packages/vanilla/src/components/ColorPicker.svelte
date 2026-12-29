@@ -94,7 +94,10 @@
   bindParts(bindings);
 
   $effect(() => {
-    if (value) value.textContent = api.valueAsString;
+    if (value) {
+      value.textContent = api.valueAsString;
+      value.title = api.valueAsString;
+    }
   });
 
 </script>

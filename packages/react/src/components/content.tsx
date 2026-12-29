@@ -10,7 +10,7 @@ import {
   type ToastTone,
   contentContract,
 } from "@skryensya/core/content";
-import { Button } from "./button.js";
+import { BareButton } from "./bare-button.js";
 import { Icon } from "./icon.js";
 import {
   createContext,
@@ -166,7 +166,7 @@ export function Toast({
             /* A real Button, not a toast-shaped lookalike: the state layer, the focus ring and the
                44px hit target come with it. `close` is the system's icon for dismissing, never a
                literal "×". Same control Tag uses, so both dismissals are one contract. */
-            <Button
+            <BareButton
               aria-label={dismissLabel}
               className={contentParts.toastDismiss}
               iconOnly
@@ -175,7 +175,7 @@ export function Toast({
               variant="ghost"
             >
               <Icon name="close" />
-            </Button>
+            </BareButton>
           ) : null}
         </div>
       ) : null}

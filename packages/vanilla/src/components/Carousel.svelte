@@ -260,7 +260,7 @@
 
 {#if showControls}
   <div class={carouselParts.controls} {...api.getControlProps()}>
-    <button {...api.getPrevTriggerProps()} class="{carouselParts.button} sk-button sk-interactive" data-icon-only data-side="start" data-size="sm" data-tone="neutral" data-variant="soft">
+    <button {...api.getPrevTriggerProps()} class="{carouselParts.button} sk-button sk-interactive" data-icon-only="" data-side="start" data-size="sm" data-tone="neutral" data-variant="soft">
       <span data-sk-icon="chevron-left" data-sk-icon-size="md"></span>
     </button>
 
@@ -278,7 +278,7 @@
       </div>
     {/if}
 
-    <button {...api.getNextTriggerProps()} class="{carouselParts.button} sk-button sk-interactive" data-icon-only data-side="end" data-size="sm" data-tone="neutral" data-variant="soft">
+    <button {...api.getNextTriggerProps()} class="{carouselParts.button} sk-button sk-interactive" data-icon-only="" data-side="end" data-size="sm" data-tone="neutral" data-variant="soft">
       <span data-sk-icon="chevron-right" data-sk-icon-size="md"></span>
     </button>
 
@@ -296,7 +296,7 @@
       <button
         {...api.getAutoplayTriggerProps()}
         class="{carouselParts.button} {carouselParts.autoplay} sk-button sk-interactive"
-        data-icon-only
+        data-icon-only=""
         data-size="sm"
         data-tone="neutral"
         data-variant="soft"

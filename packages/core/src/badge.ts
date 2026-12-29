@@ -87,7 +87,15 @@ export const badgeContract = {
       host: { element: "span" },
       options: ["tone", "size", "appearance"],
       slots: { children: { accepts: "text", required: true } },
-      template: { element: "span", part: "root", host: true, slot: "children" },
+      template: {
+        element: "span",
+        part: "root",
+        host: true,
+        slot: "children",
+        // The box clips with no ellipsis, so the full text has to stay reachable.
+        attrsFromSlot: { title: "children" },
+        attrsWhenSlotMatches: { slot: "children", pattern: "^\\p{Decimal_Number}$", attrs: { "data-single-digit": "" } },
+      },
       react: { from: "@skryensya/react/badge", name: "Badge" },
     },
 

@@ -5,6 +5,14 @@
 # hash.
 surface: "4c34bee77e9d659a"
 entries:
+  - date: 2026-12-29
+    kind: bugfix
+    es:
+      title: "En Vanilla, un bloque colapsable empieza colapsado"
+      body: "Sin <code>data-sk-code-preview-expanded</code> en el HTML, se veía completo y el primer clic solo cambiaba el texto del botón."
+    en:
+      title: "In Vanilla, a collapsible block starts collapsed"
+      body: "Without <code>data-sk-code-preview-expanded</code> in the markup it showed in full, and the first click only changed the button's label."
   - date: 2026-10-25
     kind: breaking
     target: appearance

@@ -65,7 +65,7 @@ describe("Questionnaire (React)", () => {
     // A hidden button has no accessible name, so it is found by its text - now on Button's own
     // label span (it wraps text to swap in a loader), not the button element itself.
     const button = (name: string) =>
-      ui.getByText(name, { selector: ".sk-button__label" }).closest("button") as HTMLButtonElement;
+      ui.getByText(name, { selector: "button" }) as HTMLButtonElement;
     expect(button("Previous").hidden).toBe(true);
     expect(button("Skip").hidden).toBe(true);
     expect(button("Next").hidden).toBe(false);
@@ -310,7 +310,7 @@ describe("Questionnaire (React)", () => {
 
   it("accepts a locale's own label text, not only the kit's English literals", () => {
     const ui = render(<Survey nextLabel="Siguiente" previousLabel="Anterior" />);
-    expect(ui.getByText("Siguiente", { selector: ".sk-button__label" })).toBeTruthy();
+    expect(ui.getByText("Siguiente", { selector: "button" })).toBeTruthy();
   });
 
   it("reports every answer so far through onValuesChange, before any submit", async () => {

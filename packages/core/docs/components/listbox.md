@@ -80,6 +80,7 @@ export const items = [
       data-sk-listbox-item
       data-value="bug"
       data-default-selected
+      title="Bug"
     >
       <span class="sk-listbox__item-text" data-sk-listbox-item-text>
         Bug
@@ -96,6 +97,7 @@ export const items = [
       class="sk-listbox__item sk-interactive"
       data-sk-listbox-item
       data-value="docs"
+      title="Documentación"
     >
       <span class="sk-listbox__item-text" data-sk-listbox-item-text>
         Documentación
@@ -113,6 +115,7 @@ export const items = [
       data-sk-listbox-item
       data-value="design"
       data-default-selected
+      title="Diseño"
     >
       <span class="sk-listbox__item-text" data-sk-listbox-item-text>
         Diseño
@@ -130,6 +133,7 @@ export const items = [
       data-sk-listbox-item
       data-value="legacy"
       data-disabled
+      title="Legado"
     >
       <span class="sk-listbox__item-text" data-sk-listbox-item-text>
         Legado

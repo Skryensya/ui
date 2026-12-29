@@ -38,8 +38,18 @@
   const ariaLabel = root.getAttribute("aria-label") ?? undefined;
   const ariaLabelledBy = root.getAttribute("aria-labelledby") ?? undefined;
 
+  /*
+   * The page's writing direction, read once at mount. The machine needs it to turn pointer positions and
+   * arrow keys into values, and defaults to `ltr`, which ran an RTL page's slider backwards. It also
+   * writes `dir` on every part: `sameDir` puts back only what the author wrote, so the parts inherit.
+   */
+  const direction = getComputedStyle(root).direction === "rtl" ? ("rtl" as const) : ("ltr" as const);
+  const authoredDir = root.getAttribute("dir") ?? undefined;
+  const sameDir = (props: object): object => ({ ...props, dir: authoredDir });
+
   const service = useMachine(slider.machine, () => ({
     id: sliderId,
+    dir: direction,
     "aria-label": ariaLabel ? [ariaLabel] : undefined,
     "aria-labelledby": ariaLabelledBy ? [ariaLabelledBy] : undefined,
     defaultValue: [defaultValue],
@@ -59,21 +69,21 @@
   const api = $derived(slider.connect(service, normalizeProps));
 
   const bindings: PartBinding[] = [
-    { part: "root", node: () => root, props: () => api.getRootProps() },
-    { part: "control", node: () => control, props: () => api.getControlProps(), events: true },
-    { part: "track", node: () => track, props: () => api.getTrackProps() },
-    { part: "range", node: () => range, props: () => api.getRangeProps() },
+    { part: "root", node: () => root, props: () => sameDir(api.getRootProps()) },
+    { part: "control", node: () => control, props: () => sameDir(api.getControlProps()), events: true },
+    { part: "track", node: () => track, props: () => sameDir(api.getTrackProps()) },
+    { part: "range", node: () => range, props: () => sameDir(api.getRangeProps()) },
     {
       part: "thumb",
       node: () => thumb,
-      props: () => api.getThumbProps({ index: 0 }),
+      props: () => sameDir(api.getThumbProps({ index: 0 })),
       events: true,
     },
     // Absent when the slider is not in a form, so the guard is the binding rather than an `if`.
     {
       part: "input",
       node: () => input,
-      props: () => api.getHiddenInputProps({ index: 0, name }),
+      props: () => sameDir(api.getHiddenInputProps({ index: 0, name })),
     },
   ];
 

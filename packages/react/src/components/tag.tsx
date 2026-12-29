@@ -1,6 +1,6 @@
 import { tagEvents, tagParts, type TagTone, tagContract } from "@skryensya/core/tag";
 import { useEffect, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type HTMLAttributes } from "react";
-import { Button } from "./button.js";
+import { BareButton } from "./bare-button.js";
 import { a11yWarnRef, dev, devTicket } from "../dev-warning.js";
 import { Icon } from "./icon.js";
 
@@ -148,7 +148,7 @@ export function Tag({ appearance = appearanceOption.default, children, className
       {/* A real Button, not a chip-shaped lookalike: the state layer, the focus ring and the 44px hit
           target come with it. `close` is the system's icon for dismissing, never a literal "×". */}
       {removable ? (
-        <Button
+        <BareButton
           aria-label={removeLabel}
           className={tagParts.remove}
           disabled={disabled}
@@ -163,7 +163,7 @@ export function Tag({ appearance = appearanceOption.default, children, className
           variant="ghost"
         >
           <Icon name="close" />
-        </Button>
+        </BareButton>
       ) : null}
     </span>
   );

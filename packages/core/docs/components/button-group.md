@@ -91,6 +91,7 @@ export const items = [
     <span class="sk-button__label">Guardar</span>
     <span class="sk-button__loader sk-loader" aria-hidden="true"></span>
   </button>
+  <span class="sk-button-group__separator" aria-hidden="true"></span>
   <div class="sk-menu" data-sk-menu aria-label="Otras formas de guardar">
     <button
       class="sk-menu__trigger sk-button sk-interactive sk-anchor"

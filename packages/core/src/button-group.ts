@@ -95,7 +95,7 @@ export const buttonGroupContract = {
       // `dir`: a group can be mirrored on its own, and the weld follows (logical corners).
       forward: ["id", "dir", "aria-*"],
       slots: { children: { accepts: "node", required: true } },
-      template: { element: "div", part: "root", host: true, attrs: { role: "group" }, slot: "children" },
+      template: { element: "div", part: "root", host: true, attrs: { role: "group" }, slot: "children", slotSeparator: { signature: "ButtonGroupSeparator", option: "separator", equals: "inset" } },
       react: { from: "@skryensya/react/button-group", name: "ButtonGroup" },
     },
 

@@ -102,7 +102,13 @@ export function WindowExample() {
     >
       <div class="sk-window__drag" data-sk-window-drag>
         <div class="sk-window__header" data-sk-window-header>
-          <h2 class="sk-window__title" data-sk-window-title>Inspector</h2>
+          <h2
+            class="sk-window__title"
+            data-sk-window-title
+            title="Inspector"
+          >
+            Inspector
+          </h2>
           <div class="sk-window__controls" data-sk-window-controls>
             <button
               class="sk-window__stage sk-button sk-interactive"

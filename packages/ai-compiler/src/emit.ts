@@ -251,8 +251,10 @@ function wiringFor(
     target.push([rule.attr, value]);
   }
 
-  // Every node a rule points at carries the id it is pointed at by.
+  // Every node a rule points at carries the id it is pointed at by, when that rule applies: a plain
+  // Dialog's body is described by nothing, so an id there would name a target nobody uses.
   for (const rule of rules) {
+    if (rule.whenGiven !== undefined && !present(rule.whenGiven)) continue;
     for (const node of rule.references ?? []) {
       if (node === "control" || !present(node)) continue;
       (onNode[node] ??= []).push(["id", idOf(node)]);
@@ -499,7 +501,7 @@ function renderTemplate(
       : []),
     ...(node.slot
       ? renderSlot(
-          filled[node.slot],
+          separated(filled[node.slot], node, ctx),
           textDepth,
           node.slot === "children" ? ctx.wiring : undefined,
           pre,
@@ -930,6 +932,18 @@ function attributesFor(node: ContractTemplate, ctx: NodeContext): string[] {
     if (typeof text === "string") out.push(attr(name, text));
   }
 
+  // The same copy from the signature's own slot, and the attributes its text decides.
+  for (const [name, slot] of Object.entries(node.attrsFromSlot ?? {})) {
+    const text = plainText(slotsOf(tree)[slot]);
+    if (text !== undefined) out.push(attr(name, text));
+  }
+  if (node.attrsWhenSlotMatches) {
+    const { slot, pattern, attrs } = node.attrsWhenSlotMatches;
+    const text = plainText(slotsOf(tree)[slot]);
+    if (text !== undefined && new RegExp(pattern, "u").test(text))
+      for (const [name, value] of Object.entries(attrs)) out.push(attr(name, value));
+  }
+
   // Structure the contract fixes for every instance: the enhancer's mount points, a native `type`.
   for (const [name, value] of Object.entries(node.attrs ?? {}))
     out.push(attr(name, value));
@@ -1142,6 +1156,26 @@ function textLines(
   const line = `${"  ".repeat(depth)}${content}`;
   if (raw || preserve || line.length <= TEXT_PRINT_WIDTH) return [line];
   return wrapText(content, depth);
+}
+
+/** A slot's one piece of plain text, or nothing when it holds a component or several items. */
+function plainText(content: SlotContent | undefined): string | undefined {
+  const items = slotItems(content);
+  return items.length === 1 && typeof items[0] === "string" ? items[0] : undefined;
+}
+
+/** A slot's items with the contract's divider between each pair. See `ContractTemplate.slotSeparator`. */
+function separated(content: SlotContent | undefined, node: ContractTemplate, ctx: NodeContext): SlotContent | undefined {
+  const rule = node.slotSeparator;
+  if (!rule) return content;
+  if ((ctx.tree.options?.[rule.option] ?? ctx.contract.options[rule.option]?.default) !== rule.equals) return content;
+  const divider: UsageTree = { contract: ctx.tree.contract, signature: rule.signature };
+  const isDivider = (item: string | UsageTree | undefined) =>
+    item !== undefined && isUsageTree(item) && item.contract === divider.contract && item.signature === divider.signature;
+  const items = slotItems(content);
+  return items.flatMap((item, index) =>
+    index > 0 && !isDivider(item) && !isDivider(items[index - 1]) ? [divider, item] : [item],
+  );
 }
 
 function renderSlot(

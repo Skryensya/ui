@@ -51,7 +51,7 @@ import {
 } from "react";
 import { Box } from "./layout.js";
 import { RadioGroup } from "./selection.js";
-import { Button } from "./button.js";
+import { BareButton } from "./bare-button.js";
 import { FormField } from "./form-field.js";
 import { Input, Textarea } from "./input.js";
 import { kbdParts } from "@skryensya/core/kbd";
@@ -518,7 +518,7 @@ export function Questionnaire({
         </div>
         {children}
         <div className={questionnaireParts.actions}>
-          <Button
+          <BareButton
             className={questionnaireParts.previous}
             hidden={!navigation.canPrevious}
             size="sm"
@@ -527,8 +527,8 @@ export function Questionnaire({
             {...{ [questionnaireAttrs.previous]: "" }}
           >
             {previousLabel}
-          </Button>
-          <Button
+          </BareButton>
+          <BareButton
             className={questionnaireParts.skip}
             hidden={!navigation.canSkip}
             onClick={() => send({ type: "skip" })}
@@ -537,8 +537,8 @@ export function Questionnaire({
             {...{ [questionnaireAttrs.skip]: "" }}
           >
             {skipLabel}
-          </Button>
-          <Button
+          </BareButton>
+          <BareButton
             className={questionnaireParts.next}
             hidden={!navigation.canNext}
             onClick={() => send({ type: "next" })}
@@ -546,8 +546,8 @@ export function Questionnaire({
             {...{ [questionnaireAttrs.next]: "" }}
           >
             {nextLabel}
-          </Button>
-          <Button
+          </BareButton>
+          <BareButton
             className={questionnaireParts.submit}
             hidden={!navigation.canSubmit}
             size="sm"
@@ -555,7 +555,7 @@ export function Questionnaire({
             {...{ [questionnaireAttrs.submit]: "" }}
           >
             {submitLabel}
-          </Button>
+          </BareButton>
         </div>
       </form>
     </QuestionnaireContext.Provider>

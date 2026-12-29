@@ -5,6 +5,14 @@
 # hash.
 surface: "91709b12b39af6e4"
 entries:
+  - date: 2026-12-29
+    kind: bugfix
+    es:
+      title: "En Vanilla, Slider sigue la dirección de la página"
+      body: "En una página de derecha a izquierda se comportaba como si fuera de izquierda a derecha: el arrastre y las flechas iban al revés. Ya no escribe <code>dir</code> en sus partes."
+    en:
+      title: "In Vanilla, Slider follows the page's direction"
+      body: "On a right-to-left page it behaved as left-to-right: dragging and the arrow keys ran backwards. It no longer writes <code>dir</code> on its parts."
   - date: 2026-10-01
     kind: feature
     es:

@@ -150,7 +150,7 @@ export function ButtonExample() {
   data-size="md"
   href="/docs"
 >
-  Documentación
+  <span class="sk-button__label">Documentación</span>
 </a>
 ```
 

@@ -6,7 +6,7 @@ import {
   type HTMLAttributes,
   type ReactNode,
 } from "react";
-import { Button } from "./button.js";
+import { BareButton } from "./bare-button.js";
 
 /* Derived, never restated: the default lives in the contract. */
 const { direction: directionOption, fade: fadeOption, speed: speedOption, control: controlOption } = marqueeContract.options;
@@ -155,7 +155,7 @@ function MarqueeRoot({
           surface. The glyph is its own element because Button's own pseudos are already spoken for;
           the name comes from whichever label is not hidden. */}
       {control ? (
-        <Button
+        <BareButton
           className={marqueeParts.toggle}
           iconOnly
           onClick={toggle}
@@ -180,7 +180,7 @@ function MarqueeRoot({
           >
             {pauseLabel}
           </span>
-        </Button>
+        </BareButton>
       ) : null}
     </div>
   );

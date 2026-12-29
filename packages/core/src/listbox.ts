@@ -168,6 +168,7 @@ export const listboxContract = {
                 mount: listboxAttrs.item,
                 repeat: "items",
                 itemOptions: ["value", "disabled", "defaultSelected"],
+                attrsFromItemSlot: { title: "label" },
                 children: [
                   { element: "span", part: "itemText", mount: listboxAttrs.itemText, itemSlot: "label" },
                   {

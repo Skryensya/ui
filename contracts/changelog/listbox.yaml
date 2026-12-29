@@ -5,6 +5,14 @@
 # hash nuevo.
 surface: "6ece7fd208c607d0"
 entries:
+  - date: 2026-12-29
+    kind: bugfix
+    es:
+      title: "El texto recortado se puede leer completo en Vanilla"
+      body: "El HTML de cada opción de Listbox ahora repite su texto en <code>title</code>, como ya hacía React."
+    en:
+      title: "Cut-off text can be read in full in Vanilla"
+      body: "The markup of each Listbox option now repeats its text in <code>title</code>, as React already did."
   - date: 2026-10-01
     kind: feature
     es:

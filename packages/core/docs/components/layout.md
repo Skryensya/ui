@@ -128,6 +128,7 @@ export function AppShellExample() {
                 class="sk-nav-list__link sk-interactive"
                 href="#overview"
                 aria-current="page"
+                title="Overview"
               >
                 <span class="sk-nav-list__label">Overview</span>
               </a>
@@ -314,6 +315,7 @@ export function InlineExample() {
     data-appearance="plain"
     data-tone="success"
     data-size="md"
+    title="Activo"
   >
     Activo
   </span>

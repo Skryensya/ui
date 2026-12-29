@@ -47,8 +47,18 @@
   const lowName = root.getAttribute("data-low-name") ?? undefined;
   const highName = root.getAttribute("data-high-name") ?? undefined;
 
+  /*
+   * The page's writing direction, read once at mount. The machine needs it to turn pointer positions and
+   * arrow keys into values, and defaults to `ltr`, which ran an RTL page's slider backwards. It also
+   * writes `dir` on every part: `sameDir` puts back only what the author wrote, so the parts inherit.
+   */
+  const direction = getComputedStyle(root).direction === "rtl" ? ("rtl" as const) : ("ltr" as const);
+  const authoredDir = root.getAttribute("dir") ?? undefined;
+  const sameDir = (props: object): object => ({ ...props, dir: authoredDir });
+
   const service = useMachine(slider.machine, () => ({
     id: sliderId,
+    dir: direction,
     "aria-label": [lowLabel, highLabel],
     defaultValue: [low, high],
     disabled: root.hasAttribute("data-disabled"),
@@ -72,32 +82,32 @@
   const api = $derived(slider.connect(service, normalizeProps));
 
   const bindings: PartBinding[] = [
-    { part: "root", node: () => root, props: () => api.getRootProps() },
-    { part: "control", node: () => control, props: () => api.getControlProps(), events: true },
-    { part: "track", node: () => track, props: () => api.getTrackProps() },
-    { part: "range", node: () => fill, props: () => api.getRangeProps() },
+    { part: "root", node: () => root, props: () => sameDir(api.getRootProps()) },
+    { part: "control", node: () => control, props: () => sameDir(api.getControlProps()), events: true },
+    { part: "track", node: () => track, props: () => sameDir(api.getTrackProps()) },
+    { part: "range", node: () => fill, props: () => sameDir(api.getRangeProps()) },
     {
       part: "thumb-low",
       node: () => lowThumb,
-      props: () => api.getThumbProps({ index: 0, name: lowName }),
+      props: () => sameDir(api.getThumbProps({ index: 0, name: lowName })),
       events: true,
     },
     {
       part: "thumb-high",
       node: () => highThumb,
-      props: () => api.getThumbProps({ index: 1, name: highName }),
+      props: () => sameDir(api.getThumbProps({ index: 1, name: highName })),
       events: true,
     },
     // Both absent when the slider is not in a form.
     {
       part: "input-low",
       node: () => lowInput,
-      props: () => api.getHiddenInputProps({ index: 0, name: lowName }),
+      props: () => sameDir(api.getHiddenInputProps({ index: 0, name: lowName })),
     },
     {
       part: "input-high",
       node: () => highInput,
-      props: () => api.getHiddenInputProps({ index: 1, name: highName }),
+      props: () => sameDir(api.getHiddenInputProps({ index: 1, name: highName })),
     },
   ];
 

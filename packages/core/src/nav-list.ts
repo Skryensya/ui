@@ -311,6 +311,8 @@ export const navListContract = {
             part: "link",
             also: ["sk-interactive"],
             host: true,
+            // The label ellipsizes; the title is how the whole name is read.
+            attrsFromSlot: { title: "children" },
             children: [
               { whenGiven: "icon", slot: "icon" },
               { element: "span", part: "label", slot: "children" },

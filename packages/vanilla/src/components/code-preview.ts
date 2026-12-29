@@ -137,6 +137,9 @@ export function connectCodePreview(root: HTMLElement): Cleanup {
   } else {
     // No switch, one panel: still needs its `more.hidden`/`aria-controls` set once at rest.
     syncDisclosureChrome(null);
+    /* The height clamp reads this attribute, so markup authored without it opened at full height and the
+     * first click changed the label and nothing else. */
+    if (root.hasAttribute(codePreviewAttrs.collapsible) && !root.hasAttribute(codePreviewAttrs.expanded)) setExpanded(false);
   }
 
   return () => {

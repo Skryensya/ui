@@ -73,6 +73,7 @@ export function BoxExample() {
       data-appearance="plain"
       data-tone="neutral"
       data-size="md"
+      title="Uno"
     >
       Uno
     </span>
@@ -81,6 +82,7 @@ export function BoxExample() {
       data-appearance="plain"
       data-tone="success"
       data-size="md"
+      title="Dos"
     >
       Dos
     </span>

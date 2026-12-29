@@ -211,7 +211,8 @@ export const popoverContract = {
               {
                 element: "span",
                 also: ["sk-anchored-arrow"],
-                attrs: { "aria-hidden": "true" },
+                // How the popper finds the arrow to place it (`anchored.ts`).
+                attrs: { "aria-hidden": "true", "data-part": "arrow" },
                 whenGiven: "arrow",
               },
               { element: "h2", part: "title", slot: "title", whenGiven: "title" },
@@ -299,7 +300,8 @@ export const popoverContract = {
               {
                 element: "span",
                 also: ["sk-anchored-arrow"],
-                attrs: { "aria-hidden": "true" },
+                // How the popper finds the arrow to place it (`anchored.ts`).
+                attrs: { "aria-hidden": "true", "data-part": "arrow" },
                 whenGiven: "arrow",
               },
               { slot: "children" },
