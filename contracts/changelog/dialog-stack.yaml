@@ -1,5 +1,13 @@
-surface: "ef56f105eaadf68e"
+surface: "973262786087d4ef"
 entries:
+  - date: 2026-12-29
+    kind: feature
+    es:
+      title: "Los eventos <code>sk:dialogstackopenchange</code> y <code>sk:dialogstackstepchange</code> están en el contrato"
+      body: "El montaje en Vanilla ya los emitía. Ahora el contrato los declara con su detalle, <code>{ open }</code> e <code>{ index }</code>, y core exporta <code>dialogStackEvents</code>."
+    en:
+      title: "The <code>sk:dialogstackopenchange</code> and <code>sk:dialogstackstepchange</code> events are in the contract"
+      body: "The Vanilla mount already dispatched them. The contract now declares them with their detail, <code>{ open }</code> and <code>{ index }</code>, and core exports <code>dialogStackEvents</code>."
   - date: 2026-10-17
     kind: feature
     es:

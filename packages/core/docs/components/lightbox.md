@@ -93,6 +93,13 @@ Alternatives: `Button.action`, `Link`.
 |---|---|---|
 | `children` | node | yes |
 
+## Events
+
+| DOM event (Vanilla) | React prop | `detail` |
+|---|---|---|
+| `sk:lightboxindexchange` | `onIndexChange` | { image: LightboxImage, index: number } |
+| `sk:lightboxopenchange` | `onOpenChange` | { open: boolean } |
+
 ## Styling hooks
 
 Override on the root, never by restyling its classes: `--sk-lightbox-backdrop-bg`, `--sk-lightbox-bg`, `--sk-lightbox-fg`, `--sk-lightbox-muted-fg`, `--sk-lightbox-control-bg`, `--sk-lightbox-control-border-color`, `--sk-lightbox-caption-bg`, `--sk-lightbox-caption-max-block-size`, `--sk-lightbox-chrome-distance`, `--sk-lightbox-gutter`, `--sk-lightbox-image-radius`, `--sk-lightbox-image-shadow`, `--sk-lightbox-nav-room`, `--sk-lightbox-trigger-radius`.

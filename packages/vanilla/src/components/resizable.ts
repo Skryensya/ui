@@ -23,7 +23,7 @@ import { createConnectMount, uniqueId } from "../runtime/svelte-hydrate.js";
 type Cleanup = () => void;
 
 /** Fired on the root after every change of the sizes, with the new percentages in panel order. */
-export const RESIZABLE_CHANGE_EVENT = "sk:resizablesizeschange";
+export const RESIZABLE_CHANGE_EVENT = resizableEvents.sizesChange;
 
 const numberAttr = (el: HTMLElement, name: string): number | undefined => {
   const value = Number.parseFloat(el.getAttribute(name) ?? "");

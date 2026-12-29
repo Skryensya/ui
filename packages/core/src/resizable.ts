@@ -35,10 +35,12 @@ export const resizableAttrs = {
   dragging: "data-dragging",
 } as const;
 
-/** What a page can send a group from anywhere, with no reference to the component: see `ResizableCommand`. */
+/** What a group reports on its root, and what a page can send it with no reference to the component (`ResizableCommand`). */
 export const resizableEvents = {
   /** Detail: a `ResizableCommand`. Collapses, expands or toggles one panel, or resets every size. */
   command: "sk:resizablecommand",
+  /** Detail: `{ sizes: readonly number[] }`, percentages in panel order, after every change. Vanilla only: React has `onSizesChange`. */
+  sizesChange: "sk:resizablesizeschange",
 } as const;
 
 /** Written by the bindings on each panel; the stylesheet turns it into `flex-grow`. */
@@ -261,6 +263,11 @@ export const resizableContract = {
   category: "layout",
   css: "@skryensya/core/components/resizable.css",
   parts: resizableParts,
+  events: resizableEvents,
+  eventDetails: {
+    command: { detail: { action: "\"collapse\" | \"expand\" | \"toggle\" | \"reset\"", panel: "number | undefined" }, direction: "in", source: "root" },
+    sizesChange: { detail: { sizes: "readonly number[]" }, reactProp: "onSizesChange", reactDetail: "readonly number[]", source: "root", trigger: "handle" },
+  },
   hooks: [
     "--sk-resizable-handle-active-color",
     "--sk-resizable-handle-color",

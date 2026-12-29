@@ -98,6 +98,12 @@ export function CompareSliderExample() {
 
 Stylesheets: `@skryensya/core/components/compare-slider.css`, `@skryensya/core/components/typography.css`.
 
+## Events
+
+| DOM event (Vanilla) | React prop | `detail` |
+|---|---|---|
+| `sk:comparesliderchange` | `onPositionChange` | { position: number } |
+
 ## Styling hooks
 
 Override on the root, never by restyling its classes: `--sk-compare-slider-bg`, `--sk-compare-slider-handle-active-color`, `--sk-compare-slider-handle-color`, `--sk-compare-slider-handle-hit`, `--sk-compare-slider-handle-line`, `--sk-compare-slider-position`, `--sk-compare-slider-radius`.

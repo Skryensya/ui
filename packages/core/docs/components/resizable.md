@@ -167,6 +167,13 @@ Alternatives: `Box`.
 |---|---|---|
 | `children` | node |  |
 
+## Events
+
+| DOM event (Vanilla) | React prop | `detail` |
+|---|---|---|
+| `sk:resizablecommand` (dispatch it to the root to drive the component) |  | { action: "collapse" \| "expand" \| "toggle" \| "reset", panel: number \| undefined } |
+| `sk:resizablesizeschange` | `onSizesChange` | { sizes: readonly number[] } |
+
 ## Styling hooks
 
 Override on the root, never by restyling its classes: `--sk-resizable-handle-active-color`, `--sk-resizable-handle-color`, `--sk-resizable-handle-hit`, `--sk-resizable-handle-line`, `--sk-resizable-panel-min-block-size`, `--sk-resizable-panel-min-inline-size`, `--sk-resizable-size`.

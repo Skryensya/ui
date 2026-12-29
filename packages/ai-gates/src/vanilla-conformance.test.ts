@@ -50,6 +50,10 @@ const cases = canonicalTrees.map(({ name, tree, enhanced }) => ({
 const rootsIn = (host: Element) =>
   registeredSelectors.filter((selector) => host.querySelector(selector) !== null);
 
+/* `dialog` is the one entry that marks nothing: it installs the document's modal Tab wrap and overlaps other roots by design. */
+const MARKS_NO_ROOT = new Set(["dialog"]);
+const isMarked = (root: Element) => root.getAttributeNames().some((name) => /^data-sk-(?:[a-z-]+-)?ready$/.test(name));
+
 afterEach(() => {
   document.body.innerHTML = "";
 });
@@ -94,7 +98,18 @@ describe("the vanilla layer over emitted markup", () => {
       document.body.append(host);
 
       const present = rootsIn(host);
+      const authored = present
+        .filter((selector) => !MARKS_NO_ROOT.has(selector))
+        .flatMap((selector) => [...host.querySelectorAll(selector)].map((root) => ({ selector, root })));
       const count = await initComponents(host);
+
+      /*
+       * EVERY ONE, not "at least one". The count below is satisfied by any enhancer in the case, so a composition whose
+       * Button mounted hid a Select that did not. Collected BEFORE mounting, and skipping what an enhancer replaced since
+       * (Tags input swaps its authored list for a live one), so only markup a page wrote and still has is held to this.
+       */
+      const missed = authored.filter(({ root }) => root.isConnected && !isMarked(root)).map(({ selector }) => selector);
+      expect(missed, "in the markup, advertised by the registry, and never mounted").toEqual([]);
 
       /*
        * BOTH SIGNALS, because neither alone is right.

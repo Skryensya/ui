@@ -3,8 +3,16 @@
 # `surface` is the shape of the contract the last time somebody reviewed it. If the compiler says it
 # does not match, something a consumer depends on has moved: write the entry and paste in the new
 # hash.
-surface: "dd883df1cb0edf73"
+surface: "b621705b10b3557b"
 entries:
+  - date: 2026-12-29
+    kind: feature
+    es:
+      title: "Los comandos <code>sk:tilesetvalue</code> y <code>sk:tilesetchecked</code> están en el contrato"
+      body: "En Vanilla, TileRadioGroup y TileCheckbox ya los escuchaban en su raíz para cambiar de valor desde fuera. Ahora el contrato los declara con su detalle."
+    en:
+      title: "The <code>sk:tilesetvalue</code> and <code>sk:tilesetchecked</code> commands are in the contract"
+      body: "In Vanilla, TileRadioGroup and TileCheckbox already listened for them on their root to have their value set from outside. The contract now declares them with their detail."
   - date: 2026-11-23
     kind: bugfix
     es:

@@ -1,6 +1,14 @@
 # What changed in resizable, in the words its users read. Only appended to, never rewritten.
-surface: "feaa061bee14e004"
+surface: "ec825ca63c3a32c0"
 entries:
+  - date: 2026-12-29
+    kind: feature
+    es:
+      title: "Los eventos <code>sk:resizablesizeschange</code> y <code>sk:resizablecommand</code> están en el contrato"
+      body: "Ya funcionaban. Ahora el contrato declara el que avisa los tamaños nuevos, <code>{ sizes }</code>, y el que recibe comandos para cerrar, abrir o restablecer paneles."
+    en:
+      title: "The <code>sk:resizablesizeschange</code> and <code>sk:resizablecommand</code> events are in the contract"
+      body: "Both already worked. The contract now declares the one that reports the new sizes, <code>{ sizes }</code>, and the one that takes commands to collapse, expand or reset panels."
   - date: 2026-10-17
     kind: feature
     target: Resizable.Panel

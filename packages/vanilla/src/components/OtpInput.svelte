@@ -1,6 +1,6 @@
 <script lang="ts">
   import { pinInput } from "@skryensya/core/machines";
-  import { otpInputAttrs, otpInputContract, revealFocusedSegment } from "@skryensya/core/otp-input";
+  import { otpInputAttrs, otpInputContract, otpInputEvents, revealFocusedSegment } from "@skryensya/core/otp-input";
   import { normalizeProps, useMachine } from "@zag-js/svelte";
   import { bindParts, type PartBinding } from "../runtime/bind-part.svelte";
   import { getRoot, uniqueId } from "../runtime/svelte-hydrate";
@@ -51,17 +51,17 @@
     },
     onValueChange(details: { value: string[] }) {
       root.dispatchEvent(
-        new CustomEvent("sk:otpinputvaluechange", { bubbles: true, detail: { value: details.value.join("") } }),
+        new CustomEvent(otpInputEvents.valueChange, { bubbles: true, detail: { value: details.value.join("") } }),
       );
     },
     onValueComplete(details: { value: string[]; valueAsString: string }) {
       root.dispatchEvent(
-        new CustomEvent("sk:otpinputvaluecomplete", { bubbles: true, detail: { value: details.valueAsString } }),
+        new CustomEvent(otpInputEvents.valueComplete, { bubbles: true, detail: { value: details.valueAsString } }),
       );
     },
     onValueInvalid(details: { value: string; index: number }) {
       root.dispatchEvent(
-        new CustomEvent("sk:otpinputinvalid", { bubbles: true, detail: { char: details.value, index: details.index } }),
+        new CustomEvent(otpInputEvents.invalid, { bubbles: true, detail: { char: details.value, index: details.index } }),
       );
     },
   }));

@@ -1572,6 +1572,24 @@
     ],
     "compare-slider": [
       {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "The Vanilla mount already dispatched it. The contract now declares it with its detail, <code>{ position }</code>, and its React counterpart, <code>onPositionChange</code>.",
+              "title": "The <code>sk:comparesliderchange</code> event is in the contract"
+            },
+            "es": {
+              "body": "El montaje en Vanilla ya lo emitía. Ahora el contrato lo declara con su detalle, <code>{ position }</code>, y su par en React, <code>onPositionChange</code>.",
+              "title": "El evento <code>sk:comparesliderchange</code> está en el contrato"
+            },
+            "kind": "feature"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
+      {
         "date": "2026-10-12",
         "entries": [
           {
@@ -1938,6 +1956,24 @@
       }
     ],
     "dialog-stack": [
+      {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "The Vanilla mount already dispatched them. The contract now declares them with their detail, <code>{ open }</code> and <code>{ index }</code>, and core exports <code>dialogStackEvents</code>.",
+              "title": "The <code>sk:dialogstackopenchange</code> and <code>sk:dialogstackstepchange</code> events are in the contract"
+            },
+            "es": {
+              "body": "El montaje en Vanilla ya los emitía. Ahora el contrato los declara con su detalle, <code>{ open }</code> e <code>{ index }</code>, y core exporta <code>dialogStackEvents</code>.",
+              "title": "Los eventos <code>sk:dialogstackopenchange</code> y <code>sk:dialogstackstepchange</code> están en el contrato"
+            },
+            "kind": "feature"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
       {
         "date": "2026-10-28",
         "entries": [
@@ -2910,6 +2946,24 @@
       }
     ],
     "lightbox": [
+      {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "The <code>&lt;dialog&gt;</code> already dispatched them. The contract now declares them with their detail, <code>{ open }</code> and <code>{ index, image }</code>.",
+              "title": "The <code>sk:lightboxopenchange</code> and <code>sk:lightboxindexchange</code> events are in the contract"
+            },
+            "es": {
+              "body": "El <code>&lt;dialog&gt;</code> ya los emitía. Ahora el contrato los declara con su detalle, <code>{ open }</code> y <code>{ index, image }</code>.",
+              "title": "Los eventos <code>sk:lightboxopenchange</code> y <code>sk:lightboxindexchange</code> están en el contrato"
+            },
+            "kind": "feature"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
       {
         "date": "2026-11-23",
         "entries": [
@@ -4524,6 +4578,24 @@
     ],
     "resizable": [
       {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "Both already worked. The contract now declares the one that reports the new sizes, <code>{ sizes }</code>, and the one that takes commands to collapse, expand or reset panels.",
+              "title": "The <code>sk:resizablesizeschange</code> and <code>sk:resizablecommand</code> events are in the contract"
+            },
+            "es": {
+              "body": "Ya funcionaban. Ahora el contrato declara el que avisa los tamaños nuevos, <code>{ sizes }</code>, y el que recibe comandos para cerrar, abrir o restablecer paneles.",
+              "title": "Los eventos <code>sk:resizablesizeschange</code> y <code>sk:resizablecommand</code> están en el contrato"
+            },
+            "kind": "feature"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
+      {
         "date": "2026-10-28",
         "entries": [
           {
@@ -5694,6 +5766,24 @@
       }
     ],
     "tile": [
+      {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "In Vanilla, TileRadioGroup and TileCheckbox already listened for them on their root to have their value set from outside. The contract now declares them with their detail.",
+              "title": "The <code>sk:tilesetvalue</code> and <code>sk:tilesetchecked</code> commands are in the contract"
+            },
+            "es": {
+              "body": "En Vanilla, TileRadioGroup y TileCheckbox ya los escuchaban en su raíz para cambiar de valor desde fuera. Ahora el contrato los declara con su detalle.",
+              "title": "Los comandos <code>sk:tilesetvalue</code> y <code>sk:tilesetchecked</code> están en el contrato"
+            },
+            "kind": "feature"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
       {
         "date": "2026-11-23",
         "entries": [
@@ -19288,6 +19378,20 @@
       },
       "category": "content",
       "css": "@skryensya/core/components/compare-slider.css",
+      "eventDetails": {
+        "change": {
+          "detail": {
+            "position": "number"
+          },
+          "reactDetail": "number",
+          "reactProp": "onPositionChange",
+          "source": "root",
+          "trigger": "handle"
+        }
+      },
+      "events": {
+        "change": "sk:comparesliderchange"
+      },
       "hookDetails": {
         "--sk-compare-slider-bg": {
           "default": "var(--color-bg-surface-sunken)",
@@ -22647,6 +22751,28 @@
       },
       "category": "overlays",
       "css": "@skryensya/core/components/dialog-stack.css",
+      "eventDetails": {
+        "openChange": {
+          "detail": {
+            "open": "boolean"
+          },
+          "reactDetail": "boolean",
+          "reactProp": "onOpenChange",
+          "source": "root"
+        },
+        "stepChange": {
+          "detail": {
+            "index": "number"
+          },
+          "reactDetail": "number",
+          "reactProp": "onStepChange",
+          "source": "root"
+        }
+      },
+      "events": {
+        "openChange": "sk:dialogstackopenchange",
+        "stepChange": "sk:dialogstackstepchange"
+      },
       "hookDetails": {
         "--sk-dialog-stack-backdrop-bg": {
           "default": "color-mix(in oklch, var(--color-text-primary) 40%, transparent)",
@@ -27518,6 +27644,29 @@
       },
       "category": "overlays",
       "css": "@skryensya/core/components/lightbox.css",
+      "eventDetails": {
+        "indexChange": {
+          "detail": {
+            "image": "LightboxImage",
+            "index": "number"
+          },
+          "reactDetail": "(index: number, image: LightboxImage)",
+          "reactProp": "onIndexChange",
+          "source": "root"
+        },
+        "openChange": {
+          "detail": {
+            "open": "boolean"
+          },
+          "reactDetail": "boolean",
+          "reactProp": "onOpenChange",
+          "source": "root"
+        }
+      },
+      "events": {
+        "indexChange": "sk:lightboxindexchange",
+        "openChange": "sk:lightboxopenchange"
+      },
       "hookDetails": {
         "--sk-lightbox-backdrop-bg": {
           "default": "color-mix(in oklch, var(--color-bg-canvas) 82%, transparent)",
@@ -39307,6 +39456,29 @@
       },
       "category": "layout",
       "css": "@skryensya/core/components/resizable.css",
+      "eventDetails": {
+        "command": {
+          "detail": {
+            "action": "\"collapse\" | \"expand\" | \"toggle\" | \"reset\"",
+            "panel": "number | undefined"
+          },
+          "direction": "in",
+          "source": "root"
+        },
+        "sizesChange": {
+          "detail": {
+            "sizes": "readonly number[]"
+          },
+          "reactDetail": "readonly number[]",
+          "reactProp": "onSizesChange",
+          "source": "root",
+          "trigger": "handle"
+        }
+      },
+      "events": {
+        "command": "sk:resizablecommand",
+        "sizesChange": "sk:resizablesizeschange"
+      },
       "hookDetails": {
         "--sk-resizable-handle-active-color": {
           "default": "var(--color-border-accent)",
@@ -47349,6 +47521,20 @@
           "source": "root",
           "trigger": "trigger"
         },
+        "setChecked": {
+          "detail": {
+            "checked": "boolean"
+          },
+          "direction": "in",
+          "source": "root"
+        },
+        "setValue": {
+          "detail": {
+            "value": "string | null"
+          },
+          "direction": "in",
+          "source": "root"
+        },
         "valueChange": {
           "detail": {
             "value": "string | null"
@@ -47361,6 +47547,8 @@
       "events": {
         "checkedChange": "sk:tilecheckedchange",
         "openChange": "sk:tileopenchange",
+        "setChecked": "sk:tilesetchecked",
+        "setValue": "sk:tilesetvalue",
         "valueChange": "sk:tilevaluechange"
       },
       "hookDetails": {
@@ -55087,7 +55275,7 @@
     "working": "0.0.5"
   },
   "schemaVersion": "2.3",
-  "sourceHash": "7ac7ed3099449232",
+  "sourceHash": "078a71681969cb8b",
   "vocabulary": {
     "a11y": "When `when` holds, one of `requiresOneOf` must be given: an option, a raw attribute, a filled slot, or a child signature by name.",
     "atLeastOneOf": "At least one member of each group counts: a filled slot, a boolean option set to true, or an option other than its default.",

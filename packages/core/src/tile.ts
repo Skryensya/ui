@@ -172,11 +172,13 @@ export const tileContract = {
     "@skryensya/core/components/checkbox.css",
     "@skryensya/core/components/switch.css",
   ],
-  events: tileEvents,
+  events: { ...tileEvents, ...tileCommands },
   eventDetails: {
     checkedChange: { detail: { checked: "boolean | \"indeterminate\"" }, reactProp: "onCheckedChange", source: "root", trigger: "selectionIndicator" },
     valueChange: { detail: { value: "string | null" }, reactProp: "onValueChange", source: "root", trigger: "selectionIndicator" },
     openChange: { detail: { open: "boolean" }, reactProp: "onOpenChange", source: "root", trigger: "trigger" },
+    setValue: { detail: { value: "string | null" }, direction: "in", source: "root" },
+    setChecked: { detail: { checked: "boolean" }, direction: "in", source: "root" },
   },
 
   options: {

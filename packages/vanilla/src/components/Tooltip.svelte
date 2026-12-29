@@ -3,6 +3,7 @@
   import { tooltip } from "@skryensya/core/machines";
   import {
     tooltipDefaultPlacement,
+    tooltipEvents,
     tooltipPlacements,
     type TooltipPlacement,
   } from "@skryensya/core/tooltip";
@@ -73,7 +74,7 @@
     disabled: root.hasAttribute("data-disabled"),
     onOpenChange(details: { open: boolean }) {
       root.dispatchEvent(
-        new CustomEvent("sk:tooltipopenchange", { bubbles: true, detail: { open: details.open } }),
+        new CustomEvent(tooltipEvents.openChange, { bubbles: true, detail: { open: details.open } }),
       );
     },
   }));

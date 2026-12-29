@@ -117,6 +117,10 @@ export const compareSliderContract = {
   category: "content",
   css: "@skryensya/core/components/compare-slider.css",
   parts: compareSliderParts,
+  events: compareSliderEvents,
+  eventDetails: {
+    change: { detail: { position: "number" }, reactProp: "onPositionChange", reactDetail: "number", source: "root", trigger: "handle" },
+  },
   hooks: [
     "--sk-compare-slider-bg",
     "--sk-compare-slider-handle-active-color",

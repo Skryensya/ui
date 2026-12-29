@@ -36,7 +36,6 @@ const KNOWN_GAPS: Readonly<Record<string, readonly { rule: string; reason: strin
     { rule: "[gates]", reason: "no browser spec yet" },
   ],
   "audio-player": [
-    { rule: "[tests] no vanilla test", reason: "the vanilla binding has no test file yet" },
     { rule: "[docs] the parts table leaves out", reason: "the page's parts table lists the main parts, not the thirty the template draws" },
     { rule: "[docs] the hooks table leaves out", reason: "--sk-audio-player-volume-pad is not in the page's hooks table yet" },
   ],

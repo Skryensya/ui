@@ -423,6 +423,13 @@ Alternatives: `DialogStackNext`.
 |---|---|---|
 | `children` | node | yes |
 
+## Events
+
+| DOM event (Vanilla) | React prop | `detail` |
+|---|---|---|
+| `sk:dialogstackopenchange` | `onOpenChange` | { open: boolean } |
+| `sk:dialogstackstepchange` | `onStepChange` | { index: number } |
+
 ## Styling hooks
 
 Override on the root, never by restyling its classes: `--sk-dialog-stack-gap`, `--sk-dialog-stack-inline-size`, `--sk-dialog-stack-bg`, `--sk-dialog-stack-border-color`, `--sk-dialog-stack-radius`, `--sk-dialog-stack-padding`, `--sk-dialog-stack-elevation`, `--sk-dialog-stack-backdrop-bg`, `--sk-dialog-stack-exit-duration`, `--sk-dialog-stack-exit-easing`.

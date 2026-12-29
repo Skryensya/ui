@@ -3,8 +3,16 @@
 # `surface` es la forma del contrato la última vez que alguien la revisó. Si el compilador dice
 # que no coincide, algo de lo que un consumidor depende se movió: escribe la entrada y pega el
 # hash nuevo.
-surface: "c8b39ddd24b33825"
+surface: "d4718648e1b196c2"
 entries:
+  - date: 2026-12-29
+    kind: feature
+    es:
+      title: "Los eventos <code>sk:lightboxopenchange</code> y <code>sk:lightboxindexchange</code> están en el contrato"
+      body: "El <code>&lt;dialog&gt;</code> ya los emitía. Ahora el contrato los declara con su detalle, <code>{ open }</code> y <code>{ index, image }</code>."
+    en:
+      title: "The <code>sk:lightboxopenchange</code> and <code>sk:lightboxindexchange</code> events are in the contract"
+      body: "The <code>&lt;dialog&gt;</code> already dispatched them. The contract now declares them with their detail, <code>{ open }</code> and <code>{ index, image }</code>."
   - date: 2026-11-23
     kind: feature
     es:

@@ -536,6 +536,8 @@ Stylesheets: `@skryensya/core/components/checkbox.css`, `@skryensya/core/compone
 |---|---|---|
 | `sk:tilecheckedchange` | `onCheckedChange` | { checked: boolean \| "indeterminate" } |
 | `sk:tileopenchange` | `onOpenChange` | { open: boolean } |
+| `sk:tilesetchecked` (dispatch it to the root to drive the component) |  | { checked: boolean } |
+| `sk:tilesetvalue` (dispatch it to the root to drive the component) |  | { value: string \| null } |
 | `sk:tilevaluechange` | `onValueChange` | { value: string \| null } |
 
 ## Styling hooks

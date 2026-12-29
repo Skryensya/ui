@@ -15,6 +15,7 @@ import {
   lightboxIsVideo,
   lightboxContract,
   lightboxElasticView,
+  lightboxEvents,
   lightboxFlingDistance,
   LIGHTBOX_SPRING_GLIDE,
   LIGHTBOX_SPRING_RELEASE,
@@ -167,11 +168,7 @@ export interface LightboxController {
   destroy(): void;
 }
 
-/** Fired on the `<dialog>`, for authored pages that listen rather than subscribe. */
-export const lightboxEvents = {
-  openChange: "sk:lightboxopenchange",
-  indexChange: "sk:lightboxindexchange",
-} as const;
+export { lightboxEvents };
 
 const PRELOAD_CACHE = 6;
 const ANNOUNCE_DELAY = 350;

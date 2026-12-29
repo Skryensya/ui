@@ -4,6 +4,7 @@ import {
   COMPARE_SLIDER_STEP,
   compareSliderAttrs,
   compareSliderClamp,
+  compareSliderEvents,
   compareSliderHandleOrientation,
   compareSliderKeyOrientation,
   compareSliderMove,
@@ -19,7 +20,7 @@ import { createConnectMount } from "../runtime/svelte-hydrate.js";
 type Cleanup = () => void;
 
 /** Fired on the root after every change of the position. Detail: `{ position }`. */
-export const COMPARE_SLIDER_CHANGE_EVENT = "sk:comparesliderchange";
+export const COMPARE_SLIDER_CHANGE_EVENT = compareSliderEvents.change;
 
 /*
  * The DOM adapter owns the gesture and the measurement, never the arithmetic: `core/compare-slider.ts` decides what a pointer

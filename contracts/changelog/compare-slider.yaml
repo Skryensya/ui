@@ -3,8 +3,16 @@
 # `surface` is the shape of the contract the last time somebody reviewed it. If the compiler says it
 # does not match, something a consumer depends on has moved: write the entry and paste in the new
 # hash.
-surface: "81d981524e4b8573"
+surface: "b2caa22a8b1b47ce"
 entries:
+  - date: 2026-12-29
+    kind: feature
+    es:
+      title: "El evento <code>sk:comparesliderchange</code> está en el contrato"
+      body: "El montaje en Vanilla ya lo emitía. Ahora el contrato lo declara con su detalle, <code>{ position }</code>, y su par en React, <code>onPositionChange</code>."
+    en:
+      title: "The <code>sk:comparesliderchange</code> event is in the contract"
+      body: "The Vanilla mount already dispatched it. The contract now declares it with its detail, <code>{ position }</code>, and its React counterpart, <code>onPositionChange</code>."
   - date: 2026-10-08
     kind: feature
     es:

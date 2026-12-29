@@ -602,11 +602,24 @@ const control = (
  * is one gallery, and clicking one opens it at that position. A trigger is an `<a href>` to the full
  * image, so with no script at all it still opens the photo.
  */
+/** Fired on the `<dialog>`, for authored pages that listen rather than subscribe. Neither bubbles. */
+export const lightboxEvents = {
+  /** Detail: `{ open: boolean }`. */
+  openChange: "sk:lightboxopenchange",
+  /** Detail: `{ index: number, image: LightboxImage }`. */
+  indexChange: "sk:lightboxindexchange",
+} as const;
+
 export const lightboxContract = {
   id: "lightbox",
   category: "overlays",
   css: "@skryensya/core/components/lightbox.css",
   parts: lightboxParts,
+  events: lightboxEvents,
+  eventDetails: {
+    openChange: { detail: { open: "boolean" }, reactProp: "onOpenChange", reactDetail: "boolean", source: "root" },
+    indexChange: { detail: { index: "number", image: "LightboxImage" }, reactProp: "onIndexChange", reactDetail: "(index: number, image: LightboxImage)", source: "root" },
+  },
   /* The images, the placeholder and the caption's text are the controller's, in both bindings. */
   systemOwned: ["image", "video", "placeholder"],
   hooks: [

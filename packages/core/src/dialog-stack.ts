@@ -16,11 +16,24 @@ export const dialogStackParts = {
   close: "sk-dialog-stack__close",
 } as const;
 
+/** Fired on the root. Neither bubbles: listen on the stack itself. */
+export const dialogStackEvents = {
+  /** Detail: `{ open: boolean }`. */
+  openChange: "sk:dialogstackopenchange",
+  /** Detail: `{ index: number }`, the panel now showing. */
+  stepChange: "sk:dialogstackstepchange",
+} as const;
+
 export const dialogStackContract = {
   id: "dialog-stack",
   category: "overlays",
   css: "@skryensya/core/components/dialog-stack.css",
   parts: dialogStackParts,
+  events: dialogStackEvents,
+  eventDetails: {
+    openChange: { detail: { open: "boolean" }, reactProp: "onOpenChange", reactDetail: "boolean", source: "root" },
+    stepChange: { detail: { index: "number" }, reactProp: "onStepChange", reactDetail: "number", source: "root" },
+  },
   hooks: [
     "--sk-dialog-stack-gap",
     "--sk-dialog-stack-inline-size",
