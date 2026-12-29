@@ -1,3 +1,4 @@
+import { dialogStackEvents } from "@skryensya/core/dialog-stack";
 import { fireEvent } from "@testing-library/dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { connectDialogStackRoot, mountDialogStack, DIALOG_STACK_STEP_EVENT } from "./dialog-stack.js";
@@ -77,5 +78,17 @@ describe("DialogStack", () => {
     destroyMount(root);
     fireEvent.click(trigger);
     expect(dialog.open).toBe(false);
+  });
+});
+
+describe("DialogStack events", () => {
+  it("reports opening and closing, whichever way it closes", () => {
+    const { root, dialog, trigger } = setup();
+    const change = vi.fn();
+    root.addEventListener(dialogStackEvents.openChange, (event) => change((event as CustomEvent).detail));
+    cleanup = connectDialogStackRoot(root);
+    fireEvent.click(trigger);
+    fireEvent(dialog, new Event("cancel", { cancelable: true }));
+    expect(change.mock.calls.map(([detail]) => detail)).toEqual([{ open: true }, { open: false }]);
   });
 });

@@ -1,4 +1,6 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { sliderEvents } from "@skryensya/core/slider";
+import { fireEvent } from "@testing-library/dom";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { destroyMount } from "../runtime/svelte-hydrate.js";
 import { mountSlider } from "./slider.js";
 
@@ -29,5 +31,18 @@ describe("Slider Vanilla contracts", () => {
     expect(thumb().getAttribute("role")).toBe("slider");
     expect(thumb().getAttribute("aria-valuenow")).toBe("20");
     expect(root.style.getPropertyValue("--slider-range-end")).toBe("80%");
+  });
+});
+
+describe("Slider Vanilla events", () => {
+  it("reports the value a key moves it to, as a number", async () => {
+    const root = markup();
+    const change = vi.fn();
+    root.addEventListener(sliderEvents.valueChange, (event) => change((event as CustomEvent).detail));
+    thumb().focus();
+    await vi.waitFor(() => {
+      fireEvent.keyDown(thumb(), { key: "End" });
+      expect(change).toHaveBeenLastCalledWith({ value: 100 });
+    });
   });
 });

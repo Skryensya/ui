@@ -56,7 +56,7 @@ const items = headings.map((h) => ({ href: \`#\${h.id}\`, label: h.label, level:
   title="Toc"
   description={t("tocPage.description")}
   contractId="toc"
-  testFiles={["packages/react/src/components/toc.test.tsx"]}
+  testFiles={["packages/react/src/components/toc.test.tsx", "packages/vanilla/src/components/toc.test.ts"]}
 >
   <Fragment slot="usage">
     <p class="lede" set:html={t("tocPage.lede")} />

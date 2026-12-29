@@ -72,7 +72,7 @@ const vaulStyles = `@import "@skryensya/core/patterns/dialog-vaul.css";`;
     { file: "components/dialog.css", probe: "sk-dialog", title: "Dialog" },
     { file: "patterns/dialog-vaul.css", probe: "data-sk-dialog-vaul", title: "Dialog Vaul" },
   ]}
-  testFiles={["packages/react/src/components/dialog.test.tsx"]}
+  testFiles={["packages/react/src/components/dialog.test.tsx", "packages/vanilla/src/components/dialog.test.ts"]}
   extraSheets={["@skryensya/core/patterns/scroll-lock.css"]}
   vanillaInstallSteps={[
     { title: t("dialog.vaulInstallTitle"), blocks: [{ kind: "code", code: vaulStyles, lang: "css", label: "CSS" }] },

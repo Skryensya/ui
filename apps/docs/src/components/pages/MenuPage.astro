@@ -46,7 +46,14 @@ const prop = (option: string) => ({
     { file: "components/menu.css", probe: "sk-menu", title: "Menu" },
     { file: "patterns/anchored.css", probe: "sk-anchored", title: "Heredados de Anclaje" },
   ]}
-  testFiles={["packages/vanilla/src/components/menu.test.ts", "packages/react/src/components/menu.test.tsx"]}
+  testFiles={[
+    "packages/vanilla/src/components/menu.test.ts",
+    "packages/vanilla/src/components/menu-align.test.ts",
+    "packages/vanilla/src/components/menu-rtl.test.ts",
+    "packages/react/src/components/menu.test.tsx",
+    "packages/react/src/components/menu-align.test.tsx",
+    "packages/react/src/components/menu-rtl.test.tsx",
+  ]}
 >
   <Fragment slot="usage">
     <p class="lede" set:html={t("menuPage.lede")} />

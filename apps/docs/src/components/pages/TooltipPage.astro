@@ -29,7 +29,7 @@ const t = useTranslations(getLocale(Astro.url));
   title="Tooltip"
   description={t("tooltipPage.description")}
   contractId="tooltip"
-  testFiles={["packages/react/src/components/tooltip.test.tsx"]}
+  testFiles={["packages/react/src/components/tooltip.test.tsx", "packages/vanilla/src/components/tooltip.svelte.test.ts"]}
 >
   <Fragment slot="usage">
     <p class="lede" set:html={t("tooltipPage.lede")} />

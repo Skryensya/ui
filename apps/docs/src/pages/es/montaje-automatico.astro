@@ -11,6 +11,18 @@ const scoped = `// Un contenedor recién insertado (un toast, un panel de tabs)
 // it does not need to re-scan the whole document.
 await initComponents(nuevoNodo);`;
 
+const events = `const plan = document.querySelector("#plan"); // la raíz [data-sk-select]
+
+plan.addEventListener("sk:selectvaluechange", (event) => {
+  console.log(event.detail);
+});`;
+
+const destroy = `import { destroyComponents, initComponents } from "@skryensya/vanilla/auto";
+
+destroyComponents(vista);
+vista.innerHTML = vistaNueva;
+await initComponents(vista);`;
+
 const single = `import { mountAccordion } from "@skryensya/vanilla/accordion";
 
 mountAccordion();`;
@@ -56,6 +68,28 @@ mountAccordion();`;
     reveló; pasarlo directamente evita recorrer el documento completo por un solo nodo.
   </p>
   <CodeBlock code={scoped} label="JavaScript" />
+
+  <h2>Escucha los cambios</h2>
+  <p>
+    El HTML escrito a mano no tiene un callback que pasar, así que cada componente avisa su estado con un
+    evento del DOM. Todos los nombres empiezan con <code>sk:</code> y <code>event.detail</code> trae el
+    estado nuevo. Escucha en la raíz del componente, porque no todos los eventos burbujean.
+  </p>
+  <CodeBlock code={events} label="JavaScript" />
+  <p>
+    La pestaña Referencia de cada componente lista sus eventos en <code>events</code> y
+    <code>eventDetails</code>. Un evento con <code>"direction": "in"</code> va al revés: lo envías tú a la
+    raíz para controlar el componente. El orden de Table, Pagination y Tag no tienen enhancer: escucha el
+    <code>click</code> nativo de sus botones.
+  </p>
+
+  <h2>Desmonta</h2>
+  <p>
+    Cuando el HTML de un componente sale de la página, se desmonta solo un frame después. Para hacerlo de
+    inmediato, llama a <code>destroyComponents()</code> antes de reemplazar el HTML. El mismo HTML se
+    puede volver a montar.
+  </p>
+  <CodeBlock code={destroy} label="JavaScript" />
 
   <h2>Qué queda afuera</h2>
   <p>

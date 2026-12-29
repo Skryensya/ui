@@ -139,7 +139,8 @@ import "./icons.css";
 mountComponentsWithIcons(document, icons);
 ```
 
-No bundler setting is needed: the release compiles the Svelte layer it runs on.
+No bundler setting is needed: the release compiles the Svelte layer it runs on. Mounting, events and
+unmounting are in [the package's README](packages/vanilla/README.md).
 
 ### Linting
 

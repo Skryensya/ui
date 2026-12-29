@@ -2,6 +2,7 @@ import { tabbables, trapModalDialogs } from "@skryensya/core/focus-trap";
 import { fireEvent } from "@testing-library/dom";
 import { afterEach, describe, expect, it } from "vitest";
 import { initComponents } from "../runtime/registry.js";
+import { mountDialog } from "./dialog.js";
 
 /*
  * The modal Tab wrap (`@skryensya/core/focus-trap`, decision 24), proved here because core's own
@@ -156,6 +157,27 @@ describe("the modal Tab wrap", () => {
     const dialog = setup();
     expect(await initComponents(document.body)).toBeGreaterThan(0);
     dialog.showModal();
+    byId("last").focus();
+    tab(byId("last"));
+    expect(document.activeElement).toBe(byId("first"));
+  });
+});
+
+describe("mountDialog", () => {
+  it("counts the dialogs it covers, marks none of them, and accepts the dialog itself", () => {
+    const dialog = setup();
+    expect(mountDialog(document)).toBe(1);
+    expect(mountDialog(dialog)).toBe(1);
+    expect(dialog.hasAttribute("data-sk-ready")).toBe(false);
+    document.body.innerHTML = "";
+    expect(mountDialog(document)).toBe(0);
+  });
+
+  it("wraps Tab in a dialog added after the mount: the trap is the document's", () => {
+    setup();
+    mountDialog(document);
+    const later = setup();
+    later.showModal();
     byId("last").focus();
     tab(byId("last"));
     expect(document.activeElement).toBe(byId("first"));

@@ -151,7 +151,9 @@ system exists to prevent.
 3. **Changelog seed** in `contracts/changelog/<name>.yaml`, bilingual.
 4. **CSS** in `packages/core/css/components/<name>.css`.
 5. **Both bindings**, each with its own tests: `packages/vanilla` (an enhancer over authored markup)
-   and `packages/react`.
+   and `packages/react`. The Vanilla one is registered, publishes a subpath and declares its events in the
+   contract; `packages/vanilla/src/coverage.test.ts` fails for an enhancer or an event with no test. See
+   [its README](packages/vanilla/README.md#how-it-is-built).
 6. **Publish it**: the `exports` map of each package it ships from, and the compiler's registry.
 7. **A canonical usage tree** in `contracts/examples/canonical.ts` (the gates and the agent docs read it). A tree no gate runs is not
    evidence of anything, which is why this list and the catalogue grow together.

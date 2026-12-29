@@ -99,6 +99,23 @@ describe("the Tests tab", () => {
     expect(broken).toEqual([]);
   });
 
+  /*
+   * THE OTHER DIRECTION, for the binding that kept getting left out: a page that quotes React's suite and not Vanilla's
+   * tells a reader the enhancer is untested. Fifteen Vanilla suites were in that state when this was added.
+   */
+  const NO_PAGE_TO_SHOW_IT = new Set([
+    "inventory.test.ts", // crosses five components, so no single page can own it
+    "scroll-hint.test.ts", // the component has no page yet: a known gap in core's `contract-rigor.test.ts`
+  ]);
+  it("quotes every Vanilla component suite on some page", () => {
+    const shown = new Set([...derivedFiles, ...quoted.map(({ file }) => file)]);
+    const suites = readdirSync(join(root, "packages/vanilla/src/components"))
+      .filter((file) => file.endsWith(".test.ts") && !NO_PAGE_TO_SHOW_IT.has(file))
+      .map((file) => `packages/vanilla/src/components/${file}`);
+    expect(suites.length).toBeGreaterThan(70);
+    expect(suites.filter((file) => !shown.has(file))).toEqual([]);
+  });
+
   const byFile = new Map<string, typeof quoted>();
   for (const row of quoted) byFile.set(row.file, [...(byFile.get(row.file) ?? []), row]);
 

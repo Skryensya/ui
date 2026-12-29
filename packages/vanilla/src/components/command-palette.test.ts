@@ -1,5 +1,5 @@
 import { fireEvent } from "@testing-library/dom";
-import type { CommandPaletteEntry } from "@skryensya/core/command-palette";
+import { commandPaletteEvents, type CommandPaletteEntry, type CommandPaletteRecents } from "@skryensya/core/command-palette";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { connectCommandPalette, mountCommandPalette } from "./command-palette.js";
 
@@ -319,5 +319,17 @@ describe("CommandPalette as Dialog Vaul", () => {
 
     fireEvent.pointerUp(window, { buttons: 0, clientX: 0, clientY: 200, pointerId: 1 });
     expect(root.open).toBe(false);
+  });
+});
+
+describe("CommandPalette events", () => {
+  it("asks the host for recent pages when it opens empty, and lists the answer first", () => {
+    const root = markup();
+    root.addEventListener(commandPaletteEvents.recents, (event) => {
+      (event as CustomEvent<CommandPaletteRecents>).detail.hrefs.push("/tokens");
+    });
+    mountCommandPalette(document);
+    fireEvent.click(trigger());
+    expect(options()[0]!.textContent).toContain("Tokens");
   });
 });

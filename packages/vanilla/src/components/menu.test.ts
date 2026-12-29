@@ -1,3 +1,4 @@
+import { menuEvents } from "@skryensya/core/menu";
 import { fireEvent } from "@testing-library/dom";
 import { flushSync } from "svelte";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -242,5 +243,19 @@ describe("Menu vanilla enhancer", () => {
 
     expect(isOpen(sub)).toBe(false);
     expect(isOpen(root)).toBe(false);
+  });
+});
+
+describe("Menu Vanilla events", () => {
+  it("reports opening and closing", async () => {
+    const root = markup();
+    const change = vi.fn();
+    root.addEventListener(menuEvents.openChange, (event) => change((event as CustomEvent).detail));
+    fireEvent.click(trigger(root));
+    flushSync();
+    await tick();
+    fireEvent.keyDown(content(root), { key: "Escape" });
+    flushSync();
+    expect(change.mock.calls.map(([detail]) => detail)).toEqual([{ open: true }, { open: false }]);
   });
 });

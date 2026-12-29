@@ -35,7 +35,7 @@ const t = useTranslations(getLocale(Astro.url));
   title="Gallery"
   description={t("gallery.description")}
   contractId="gallery"
-  testFiles={["packages/react/src/components/gallery.test.tsx"]}
+  testFiles={["packages/react/src/components/gallery.test.tsx", "packages/vanilla/src/components/gallery.test.ts"]}
 >
   <Fragment slot="usage">
     <p class="lede" set:html={t("gallery.lede")} />

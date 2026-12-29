@@ -1,5 +1,6 @@
+import { tablePagerEvents } from "@skryensya/core/pagination";
 import { fireEvent } from "@testing-library/dom";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { mountTablePager } from "./table-pager.js";
 import { destroyMount } from "../runtime/svelte-hydrate.js";
 
@@ -136,5 +137,16 @@ describe("TablePager Vanilla contracts", () => {
       .querySelector(".sk-table-pager__size")!
       .dispatchEvent(new CustomEvent("sk:selectvaluechange", { bubbles: true, detail: { value: ["5"] } }));
     expect(root.getAttribute("data-page-size")).toBe("5");
+  });
+});
+
+describe("TablePager events", () => {
+  it("reports the whole window after every change", () => {
+    const root = mount(markup);
+    mountTablePager(root);
+    const change = vi.fn();
+    root.addEventListener(tablePagerEvents.change, (event) => change((event as CustomEvent).detail));
+    fireEvent.click(root.querySelector('[aria-label="Página 2"]')!);
+    expect(change).toHaveBeenLastCalledWith({ page: 2, pageSize: 2, pageCount: 3, total: 5, start: 3, end: 4 });
   });
 });

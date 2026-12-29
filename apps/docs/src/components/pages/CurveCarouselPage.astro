@@ -30,7 +30,7 @@ const explain = (option: string, values: readonly string[]) =>
   vanillaMount={{ entrypoint: "@skryensya/vanilla/curve-carousel", mount: "mountCurveCarousel", selector: "[data-sk-carousel][data-curve]" }}
   badge="Beta"
   extraSheets={["@skryensya/core/components/button.css", "@skryensya/core/patterns/state-layer.css", "./icons.css", "@skryensya/core/patterns/image-frame.css", "@skryensya/core/components/fade-edge.css"]}
-  testFiles={["packages/react/src/components/carousel.test.tsx", "packages/vanilla/src/components/carousel.svelte.test.ts"]}
+  testFiles={["packages/react/src/components/carousel.test.tsx", "packages/vanilla/src/components/curve-carousel.test.ts"]}
 >
   <Fragment slot="usage">
     <p class="lede" set:html={t("curveCarousel.lede")} />

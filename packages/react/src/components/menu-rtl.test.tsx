@@ -6,10 +6,7 @@ const items = [{ value: "export", label: "Export", children: [{ value: "pdf", la
 
 /* A right-to-left REGION of a left-to-right page: the popup is portalled out of it, so its direction has to be handed down. */
 describe("Menu in RTL", () => {
-  it.each([
-    ["ltr", "ArrowRight", "ArrowLeft"],
-    ["rtl", "ArrowLeft", "ArrowRight"],
-  ] as const)("%s: %s opens the submenu and %s does not", async (dir, opens, ignored) => {
+  async function expectOpensWith(dir: "ltr" | "rtl", opens: string, ignored: string) {
     render(
       <div dir={dir}>
         <Menu defaultOpen items={items} label="File" trigger="File" />
@@ -22,5 +19,8 @@ describe("Menu in RTL", () => {
     expect(content.getAttribute("data-state")).not.toBe("open");
     fireEvent.keyDown(trigger, { key: opens });
     await waitFor(() => expect(content.getAttribute("data-state")).toBe("open"));
-  });
+  }
+
+  it("opens a submenu with ArrowRight, and not ArrowLeft, in a left-to-right page", () => expectOpensWith("ltr", "ArrowRight", "ArrowLeft"));
+  it("opens a submenu with ArrowLeft, and not ArrowRight, in a right-to-left region", () => expectOpensWith("rtl", "ArrowLeft", "ArrowRight"));
 });

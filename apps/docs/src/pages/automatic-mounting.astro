@@ -11,6 +11,18 @@ const scoped = `// A freshly inserted container (a toast, a tab panel)
 // does not need to re-scan the whole document.
 await initComponents(newNode);`;
 
+const events = `const plan = document.querySelector("#plan"); // the [data-sk-select] root
+
+plan.addEventListener("sk:selectvaluechange", (event) => {
+  console.log(event.detail);
+});`;
+
+const destroy = `import { destroyComponents, initComponents } from "@skryensya/vanilla/auto";
+
+destroyComponents(view);
+view.innerHTML = nextView;
+await initComponents(view);`;
+
 const single = `import { mountAccordion } from "@skryensya/vanilla/accordion";
 
 mountAccordion();`;
@@ -55,6 +67,28 @@ mountAccordion();`;
     revealed itself; passing it directly skips walking the entire document for one node.
   </p>
   <CodeBlock code={scoped} label="JavaScript" />
+
+  <h2>Listen for changes</h2>
+  <p>
+    Authored markup has no callback to pass, so a component reports state with a DOM event. Every name
+    starts with <code>sk:</code>, and <code>event.detail</code> carries the new state. Listen on the
+    component's own root, because not every event bubbles.
+  </p>
+  <CodeBlock code={events} label="JavaScript" />
+  <p>
+    Each component's Reference tab lists its events under <code>events</code> and
+    <code>eventDetails</code>. An event marked <code>"direction": "in"</code> goes the other way: you
+    dispatch it on the root to drive the component. Table sorting, Pagination and Tag have no enhancer:
+    listen for the native <code>click</code> on their buttons.
+  </p>
+
+  <h2>Unmount</h2>
+  <p>
+    When a component's markup leaves the page, it is unmounted on its own a frame later. To do it at
+    once, call <code>destroyComponents()</code> before you replace the markup. The same markup can be
+    mounted again.
+  </p>
+  <CodeBlock code={destroy} label="JavaScript" />
 
   <h2>What is left out</h2>
   <p>

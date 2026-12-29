@@ -66,6 +66,14 @@ import { vaulActionDoTree, vaulActionDontTree, vaulTitleDoTree, vaulTitleDontTre
       ],
     },
     {
+      file: "packages/vanilla/src/components/vaul.test.ts",
+      tests: [
+        { name: "opens from its trigger, closes from its closer and from the backdrop", description: t("vaulPage.test6") },
+        { name: "pulls the panel with the finger and dismisses past the threshold", description: t("vaulPage.test7") },
+        { name: "announces every close, to the DOM and to its caller", description: t("vaulPage.test8") },
+      ],
+    },
+    {
       file: "packages/core/src/vaul-gesture.test.ts",
       tests: [
         {

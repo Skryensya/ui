@@ -189,7 +189,8 @@ describe("NavListGroup remembering", () => {
     setNavListGroups(nav, true);
     expect(triggers.map((each) => each.getAttribute("aria-expanded"))).toEqual(["true", "true"]);
     expect([...document.querySelectorAll<HTMLElement>("[data-sk-nav-list-group-list]")].every((each) => !each.hidden)).toBe(true);
-    setNavListGroups(nav, false);
+    /* The event itself, which is what a page without the helper sends. */
+    nav.dispatchEvent(new CustomEvent("sk:navlistsetall", { detail: { open: false } }));
     expect(triggers.map((each) => each.getAttribute("aria-expanded"))).toEqual(["false", "false"]);
   });
 });

@@ -1,5 +1,6 @@
+import { comboboxEvents } from "@skryensya/core/combobox";
 import { fireEvent, waitFor } from "@testing-library/dom";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { mountCombobox } from "./combobox.js";
 
 function mount(html: string): HTMLElement {
@@ -176,5 +177,23 @@ describe("Combobox Vanilla contracts", () => {
     // Choosing it as a Tag is what turns aria-selected on: with Tags, it means "part of the
     // chosen set" (`aria-multiselectable="true"`), not "currently previewed".
     await waitFor(() => expect(items[0].getAttribute("aria-selected")).toBe("true"));
+  });
+});
+
+describe("Combobox Vanilla events", () => {
+  it("reports what is typed and what is chosen, each on its own event", async () => {
+    const root = mount(markup);
+    const typed = vi.fn();
+    const chosen = vi.fn();
+    root.addEventListener(comboboxEvents.inputValueChange, (event) => typed((event as CustomEvent).detail));
+    root.addEventListener(comboboxEvents.valueChange, (event) => chosen((event as CustomEvent).detail));
+    const { input, items } = parts(root);
+    fireEvent.click(input);
+    type(input, "chi");
+    await waitFor(() => expect(typed).toHaveBeenLastCalledWith(expect.objectContaining({ inputValue: "chi" })));
+    expect(chosen).not.toHaveBeenCalled();
+    fireEvent.click(items.find((node) => node.dataset.value === "chile")!);
+    await waitFor(() => expect(chosen).toHaveBeenCalledTimes(1));
+    expect(JSON.stringify(chosen.mock.calls[0]![0])).toContain("chile");
   });
 });

@@ -36,7 +36,7 @@ const explain = (option: string, values: readonly string[]) =>
   description={t("meterPage.description")}
   contractId="meter"
   styleGroups={[{ file: "components/meter.css", probe: "sk-meter" }]}
-  testFiles={["packages/react/src/components/meter.test.tsx"]}
+  testFiles={["packages/react/src/components/meter.test.tsx", "packages/vanilla/src/components/meter.test.ts"]}
 >
   <Fragment slot="usage">
     <p class="lede" set:html={t("meterPage.lede")} />
