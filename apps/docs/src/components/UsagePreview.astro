@@ -259,7 +259,7 @@ const codeMenuTree: UsageTree | null = hasCodeMenu
       children: {
         contract: "menu",
         signature: "Menu",
-        options: { label: t("preview.viewCode"), triggerLabel: `${t("preview.viewCode")} (${title ?? label ?? optionName ?? ""})`.replace(" ()", ""), triggerIconOnly: true, triggerVariant: "ghost", triggerSize: "sm", density: "compact" },
+        options: { label: t("preview.viewCode"), triggerLabel: `${t("preview.viewCode")} (${title ?? label ?? optionName ?? ""})`.replace(" ()", ""), triggerIconOnly: true, triggerVariant: "ghost", triggerSize: "sm", density: "compact", align: "end" },
         slots: {
           trigger: { contract: "icon", signature: "Icon", options: { name: "code" } },
           items: [

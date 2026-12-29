@@ -3361,6 +3361,19 @@
           {
             "date": "2026-12-29",
             "en": {
+              "body": "<code>align=\"end\"</code> (<code>data-align=\"end\"</code> in HTML) lines the menu up with the end edge of its button. Use it when the button sits at the end of its container, so the menu does not hang out of it. Without it, it lines up with the start, as before.",
+              "title": "The menu can line up with the end of its button"
+            },
+            "es": {
+              "body": "<code>align=\"end\"</code> (<code>data-align=\"end\"</code> en HTML) alinea el menú con el borde final de su botón. Úsalo cuando el botón está al final de su contenedor, para que el menú no se salga. Sin él, se alinea al inicio, igual que antes.",
+              "title": "El menú se puede alinear al final del botón"
+            },
+            "kind": "feature",
+            "target": "align"
+          },
+          {
+            "date": "2026-12-29",
+            "en": {
               "body": "In a right-to-left page a submenu opens to the left, and the arrow keys that open and close it swap with it.",
               "title": "Submenus mirror in RTL pages"
             },
@@ -30844,6 +30857,14 @@
       ],
       "id": "menu",
       "options": {
+        "align": {
+          "attr": "data-align",
+          "type": "enum",
+          "values": [
+            "start",
+            "end"
+          ]
+        },
         "debugSafetyTriangle": {
           "attr": "data-sk-menu-debug-intent",
           "default": false,
@@ -30983,6 +31004,7 @@
             "triggerIconOnly",
             "disabled",
             "density",
+            "align",
             "debugSafetyTriangle"
           ],
           "portals": {
@@ -55029,7 +55051,7 @@
     "working": "0.0.5"
   },
   "schemaVersion": "2.3",
-  "sourceHash": "fd9bcf76c6d93a4e",
+  "sourceHash": "ea9b9c8d57626c74",
   "vocabulary": {
     "a11y": "When `when` holds, one of `requiresOneOf` must be given: an option, a raw attribute, a filled slot, or a child signature by name.",
     "atLeastOneOf": "At least one member of each group counts: a filled slot, a boolean option set to true, or an option other than its default.",

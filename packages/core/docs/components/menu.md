@@ -37,6 +37,7 @@ Alternatives: `Select`, `Popover`, `Menubar`, `Megamenu`.
 | `triggerIconOnly` | boolean | `false` |
 | `disabled` | boolean | `false` |
 | `density` | "compact" |  |
+| `align` | "start" \| "end" |  |
 | `debugSafetyTriangle` | boolean | `false` |
 
 **Slots**

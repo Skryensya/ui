@@ -404,6 +404,12 @@ export const menuContract = {
      * there in menu.css.
      */
     density: { type: "enum", values: ["compact"], attr: "data-density" },
+    /**
+     * Which edge of the trigger the menu lines up with; `start` when absent. Logical, so RTL swaps it.
+     * `end` is for a trigger at the end of its container, where a menu wider than the trigger would
+     * otherwise hang out of it. Read once, on mount, and only by the root: a submenu opens to the side.
+     */
+    align: { type: "enum", values: ["start", "end"], attr: "data-align" },
     /*
      * Paints the SAFE AREA (menu-safe-area.ts) live over every submenu this Menu owns, plus a
      * status line saying whether it is currently holding the pointer. This is not new behavior and
@@ -439,6 +445,7 @@ export const menuContract = {
         "triggerIconOnly",
         "disabled",
         "density",
+        "align",
         "debugSafetyTriangle",
       ],
       requires: ["label"],

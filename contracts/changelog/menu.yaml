@@ -3,8 +3,17 @@
 # `surface` is the shape of the contract the last time somebody reviewed it. If the compiler says it
 # does not match, something a consumer depends on has moved: write the entry and paste in the new
 # hash.
-surface: "0b7e0453dfa2164e"
+surface: "a264d25cc7b9da09"
 entries:
+  - date: 2026-12-29
+    kind: feature
+    target: align
+    es:
+      title: "El menú se puede alinear al final del botón"
+      body: "<code>align=\"end\"</code> (<code>data-align=\"end\"</code> en HTML) alinea el menú con el borde final de su botón. Úsalo cuando el botón está al final de su contenedor, para que el menú no se salga. Sin él, se alinea al inicio, igual que antes."
+    en:
+      title: "The menu can line up with the end of its button"
+      body: "<code>align=\"end\"</code> (<code>data-align=\"end\"</code> in HTML) lines the menu up with the end edge of its button. Use it when the button sits at the end of its container, so the menu does not hang out of it. Without it, it lines up with the start, as before."
   - date: 2026-12-29
     kind: bugfix
     es:

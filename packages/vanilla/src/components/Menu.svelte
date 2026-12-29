@@ -83,7 +83,7 @@
     positioning: isSubmenu
       ? // Fixed: inside the parent panel, an absolute box would take its scrollport as containing block.
         { ...anchoredPositioning, placement: "right-start" as const, strategy: "fixed" as const }
-      : { ...anchoredPositioning, placement: "bottom-start" as const },
+      : { ...anchoredPositioning, placement: root.dataset.align === "end" ? ("bottom-end" as const) : ("bottom-start" as const) },
     onOpenChange(details: { open: boolean }) {
       root.dispatchEvent(new CustomEvent(menuEvents.openChange, { bubbles: true, detail: { open: details.open } }));
     },

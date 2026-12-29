@@ -35,7 +35,7 @@ const {
 
 export type MenuProps = Pick<
   SignatureOptionsOf<typeof menuContract, "Menu">,
-  "density"
+  "density" | "align"
 > & {
   id?: string;
   disabled?: boolean;
@@ -112,6 +112,8 @@ export function useMenuMachine(props: {
   ariaLabel?: string;
   defaultOpen?: boolean;
   open?: boolean;
+  /** Which edge of the trigger the popup lines up with; `start` when absent. */
+  align?: MenuProps["align"];
   /** The gap to the trigger in px; the pattern's default when absent. */
   gutter?: number;
   onOpenChange?: (details: { open: boolean }) => void;
@@ -125,7 +127,7 @@ export function useMenuMachine(props: {
     defaultOpen: props.defaultOpen,
     open: props.open,
     onOpenChange: props.onOpenChange,
-    positioning: { placement: "bottom-start", ...anchoredPositioning, ...(props.gutter === undefined ? {} : { gutter: props.gutter }) },
+    positioning: { placement: `bottom-${props.align ?? "start"}`, ...anchoredPositioning, ...(props.gutter === undefined ? {} : { gutter: props.gutter }) },
   });
   const api = menu.connect(service, normalizeProps);
   return { service, api };
@@ -528,6 +530,7 @@ function Submenu({
 }
 
 export function Menu({
+  align,
   container,
   contextTarget,
   density,
@@ -563,6 +566,7 @@ export function Menu({
   const { service, api } = useMenuMachine({
     id: id ?? generatedId,
     root: eventRootRef,
+    align,
     ariaLabel: label,
     defaultOpen,
     open,
@@ -630,6 +634,7 @@ export function Menu({
      * trigger), and Vanilla has carried it in markup all along. */
     <div
       className={menuParts.root}
+      data-align={align}
       data-density={density}
       {...{ [menuAttrs.root]: "" }}
       {...(debugSafetyTriangle ? { [menuAttrs.debugSafetyTriangle]: "" } : {})}

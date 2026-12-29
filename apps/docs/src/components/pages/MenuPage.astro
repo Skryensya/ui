@@ -81,6 +81,7 @@ const prop = (option: string) => ({
       storybookTitle="Components/Menu"
       storybookStory="Density"
     />
+    <UsagePreview tree={menuTree(t)} optionName="align" {...prop("align")} explain={explain("align", ["start", "end"])} stageMinBlockSize="16rem" storybookTitle="Components/Menu" storybookStory="Default" />
     <UsagePreview
       tree={menuTree(t)}
       optionName="disabled"

@@ -13,8 +13,8 @@ export const menuRealization: Realization = {
   state: noStates,
   overlays: { before: "state layer" },
   ring: "focus ring",
-  // The trigger's options shape the Button that opens it, not the list; the safety triangle is a debug aid.
-  exclude: ["triggerIconOnly", "triggerVariant", "triggerSize", "triggerTone", "debugSafetyTriangle"],
+  // The trigger's options shape the Button that opens it, not the list; `align` places it, and it is drawn alone; the safety triangle is a debug aid.
+  exclude: ["align", "triggerIconOnly", "triggerVariant", "triggerSize", "triggerTone", "debugSafetyTriangle"],
   width: 220,
   given: { label: "Actions", triggerLabel: "Actions" },
   // Open, as the machine marks it.

@@ -1553,5 +1553,7 @@
   "/es/componentes/magnifier|Un recorte|||Components/Magnifier|Cropped|": 1552,
   "/es/componentes/magnifier|Más arcoíris|||Components/Magnifier|Strong|": 1553,
   "/es/componentes/magnifier|Vidrio de color||filter|Components/Magnifier|Filter|": 1554,
-  "/es/componentes/magnifier|En una página de producto|||Components/Magnifier|Product|": 1555
+  "/es/componentes/magnifier|En una página de producto|||Components/Magnifier|Product|": 1555,
+  "/components/menu|Align: which edge of the button it lines up with||align|Components/Menu|Default|": 1556,
+  "/es/componentes/menu|Align: con qué borde del botón se alinea||align|Components/Menu|Default|": 1557
 }
