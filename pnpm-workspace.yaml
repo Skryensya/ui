@@ -68,6 +68,10 @@ minimumReleaseAge: 43200
 # the cooldown again. Verified by removing them and reinstalling: nothing changes today. They are
 # insurance for the next `pnpm install` that does have to resolve, not a patch for something broken now.
 minimumReleaseAgeExclude:
+  # DELETE AFTER 2027-01-03, when domutils 4.1.1 (2026-12-03) is 30 days old: two HIGH advisories (excessive CPU on
+  # deeply nested documents), reached through apps/docs > astro > svgo > css-select. The fix is the override in
+  # package.json.
+  - "domutils"
   # 2026-10-25: the security round that lifts the audit gate. Each entry names the day it can go.
   # DELETE AFTER 2026-11-14, when @modelcontextprotocol/sdk 1.32.1 (2026-10-05) and server 2.3.1 are 30 days old.
   # sdk < 1.32.0 / server < 2.3.0 carry HIGH advisories (experimental tasks not tied to the session that
