@@ -70,8 +70,12 @@
   const menuId = root.id || uniqueId("sk-menu");
   const isSubmenu = Boolean(root.parentElement?.closest<HTMLElement>(selector.root));
 
+  const rtl = getComputedStyle(root).direction === "rtl";
+
   const service = useMachine(menu.machine, () => ({
     id: menuId,
+    // Which side a submenu opens to, and which arrow key opens and closes it.
+    dir: rtl ? ("rtl" as const) : undefined,
     "aria-label": root.getAttribute("aria-label") ?? undefined,
     defaultOpen: root.hasAttribute("data-open"),
     // `fixed`, from the pattern: a submenu measuring past its parent panel's edge would otherwise grow that
@@ -240,7 +244,7 @@
 
     if (parent && trigger) {
       const openSubmenu = (event: KeyboardEvent) => {
-        const direction = document.documentElement.dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+        const direction = rtl ? "ArrowLeft" : "ArrowRight";
         if (event.key === direction) api.setOpen(true);
       };
       trigger.addEventListener("keydown", openSubmenu);

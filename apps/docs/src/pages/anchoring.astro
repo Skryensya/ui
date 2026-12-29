@@ -25,11 +25,11 @@ const anatomy = `<!-- The ANCHOR: whatever it is you measure against. Almost alw
 
 
 
-const escapeHatch = `import { anchoredPositioning, placeAnchored } from "@skryensya/core/anchored";
+const escapeHatch = `import { anchoredPositioning, anchorSide, placeAnchored } from "@skryensya/core/anchored";
 
-// With a Zag machine: a submenu opens to the side, aligned to the top.
-useMachine(menu.machine, {
-  positioning: { ...anchoredPositioning, placement: "right-start", strategy: "fixed" },
+// With a Zag machine: a box that opens to the side, aligned to the top.
+useMachine(popover.machine, {
+  positioning: { ...anchoredPositioning, placement: \`\${anchorSide("inline-end", direction)}-start\` },
 });
 
 // Without one: the same engine, called directly. It returns the undo.
@@ -105,7 +105,7 @@ const arrowReact = `<Tooltip arrow content="It keeps itself">
 
   <h2>Four placements, on logical axes</h2>
   <p>
-    <code>block-start</code>, <code>block-end</code>, <code>inline-start</code> and <code>inline-end</code>, requested with <code>data-sk-placement</code> on the <strong>positioner</strong> and not on the root, because in React the positioner is ported and the inheritance from the root does not reach there. The two inline ones resolve to left and right today, and they do not swap in RTL.
+    <code>block-start</code>, <code>block-end</code>, <code>inline-start</code> and <code>inline-end</code>, requested with <code>data-sk-placement</code> on the <strong>positioner</strong> and not on the root, because in React the positioner is ported and the inheritance from the root does not reach there. The two inline ones swap sides in RTL, following the direction of the anchor.
   </p>
   <p>
     It is a <strong>preference, not a guarantee</strong>: if it does not fit, the engine flips it to the opposite side of <em>the same axis</em>. Whoever asks for <code>inline-end</code> wants the box beside the anchor, and landing on top of it would be disobeying, not adapting.

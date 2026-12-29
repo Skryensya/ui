@@ -3356,6 +3356,24 @@
     ],
     "menu": [
       {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "In a right-to-left page a submenu opens to the left, and the arrow keys that open and close it swap with it.",
+              "title": "Submenus mirror in RTL pages"
+            },
+            "es": {
+              "body": "En una página de derecha a izquierda, un submenú abre hacia la izquierda y las flechas del teclado que lo abren y lo cierran se invierten con él.",
+              "title": "Los submenús se invierten en páginas RTL"
+            },
+            "kind": "bugfix"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
+      {
         "date": "2026-11-23",
         "entries": [
           {
@@ -4031,6 +4049,24 @@
       }
     ],
     "popover": [
+      {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "<code>inline-start</code> always opened to the left and <code>inline-end</code> to the right. They now follow the text direction, as their names say.",
+              "title": "inline-start and inline-end swap in RTL"
+            },
+            "es": {
+              "body": "<code>inline-start</code> abría siempre a la izquierda e <code>inline-end</code> a la derecha. Ahora siguen la dirección del texto, como dice su nombre.",
+              "title": "inline-start e inline-end se invierten en RTL"
+            },
+            "kind": "bugfix"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
       {
         "date": "2026-10-28",
         "entries": [
@@ -5875,6 +5911,24 @@
       }
     ],
     "tooltip": [
+      {
+        "date": null,
+        "entries": [
+          {
+            "date": "2026-12-29",
+            "en": {
+              "body": "<code>inline-start</code> always opened to the left and <code>inline-end</code> to the right. They now follow the text direction, as their names say.",
+              "title": "inline-start and inline-end swap in RTL"
+            },
+            "es": {
+              "body": "<code>inline-start</code> abría siempre a la izquierda e <code>inline-end</code> a la derecha. Ahora siguen la dirección del texto, como dice su nombre.",
+              "title": "inline-start e inline-end se invierten en RTL"
+            },
+            "kind": "bugfix"
+          }
+        ],
+        "version": "0.0.5-dev"
+      },
       {
         "date": "2026-11-23",
         "entries": [
@@ -54975,7 +55029,7 @@
     "working": "0.0.5"
   },
   "schemaVersion": "2.3",
-  "sourceHash": "52610fb5adcd0dfd",
+  "sourceHash": "fd9bcf76c6d93a4e",
   "vocabulary": {
     "a11y": "When `when` holds, one of `requiresOneOf` must be given: an option, a raw attribute, a filled slot, or a child signature by name.",
     "atLeastOneOf": "At least one member of each group counts: a filled slot, a boolean option set to true, or an option other than its default.",

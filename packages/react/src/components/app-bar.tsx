@@ -186,6 +186,7 @@ function useDropdown(menu: boolean, items: readonly AppBarItem[] | undefined) {
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const { service, api } = useMenuMachine({
     id,
+    root: eventRootRef,
     defaultOpen: false,
     // Flush under the bar's own edge: the gap is for a trigger that stands alone.
     gutter: 0,

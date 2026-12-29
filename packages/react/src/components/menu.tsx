@@ -17,6 +17,7 @@ import {
 import { createMenuSafeArea, type MenuSafeAreaHandle } from "@skryensya/core/menu-safe-area";
 import { normalizeProps, Portal, useMachine } from "@zag-js/react";
 import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useDirection } from "../direction.js";
 import { anchorProps, positionerProps } from "./anchored.js";
 import { Icon } from "./icon.js";
 
@@ -106,6 +107,8 @@ type MenuListProps = {
  */
 export function useMenuMachine(props: {
   id: string;
+  /** Where the text direction is read: an element in the page's own flow, not the portalled popup. The document's when absent. */
+  root?: RefObject<HTMLElement | null>;
   ariaLabel?: string;
   defaultOpen?: boolean;
   open?: boolean;
@@ -113,8 +116,11 @@ export function useMenuMachine(props: {
   gutter?: number;
   onOpenChange?: (details: { open: boolean }) => void;
 }): { service: MenuService; api: MenuApi } {
+  const direction = useDirection(props.root);
   const service = useMachine(menu.machine, {
     id: props.id,
+    // Written only when it changes something, so left-to-right markup stays as it was.
+    dir: direction === "rtl" ? "rtl" : undefined,
     "aria-label": props.ariaLabel,
     defaultOpen: props.defaultOpen,
     open: props.open,
@@ -353,8 +359,11 @@ function Submenu({
     initialCheckedState(children),
   );
   const eventRootRef = useRef<HTMLDivElement | null>(null);
+  // The parent's, not the DOM's: the popup is portalled, so nothing above it knows the page's direction.
+  const dir = parentService.prop("dir");
   const service = useMachine(menu.machine, {
     id,
+    dir,
     "aria-label": item.label,
     // Fixed: inside the parent panel, an absolute box would take its scrollport as containing block.
     positioning: { ...anchoredPositioning, placement: "right-start", strategy: "fixed" },
@@ -461,9 +470,7 @@ function Submenu({
         {...anchorProps(cx(menuParts.item, "sk-interactive"))}
         onKeyDown={(event) => {
           parentApi.getTriggerItemProps(api).onKeyDown?.(event);
-          const direction =
-            document.documentElement.dir === "rtl" ? "ArrowLeft" : "ArrowRight";
-          if (event.key === direction) api.setOpen(true);
+          if (event.key === (dir === "rtl" ? "ArrowLeft" : "ArrowRight")) api.setOpen(true);
         }}
         onPointerMove={(event) => {
           parentApi.getTriggerItemProps(api).onPointerMove?.(event);
@@ -555,6 +562,7 @@ export function Menu({
   const [readout, setReadout] = useState<IntentReadoutHandle | null>(null);
   const { service, api } = useMenuMachine({
     id: id ?? generatedId,
+    root: eventRootRef,
     ariaLabel: label,
     defaultOpen,
     open,

@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import { useLayoutEffect, useState, type HTMLAttributes, type RefObject } from "react";
 
 /*
  * The one place this reads `dir`: a `dir` PROP wins outright: an explicit value asked for the very
@@ -16,4 +16,11 @@ export function getDirection(dir: HTMLAttributes<HTMLElement>["dir"], root: HTML
   if (dir === "rtl" || dir === "ltr") return dir;
   const target = dir ? root : root?.parentElement ?? root;
   return getComputedStyle(target ?? document.documentElement).direction === "rtl" ? "rtl" : "ltr";
+}
+
+/** `getDirection` for what has to be known while rendering, such as a machine's options: read once, on mount. */
+export function useDirection(root?: RefObject<HTMLElement | null>): "ltr" | "rtl" {
+  const [direction, setDirection] = useState<"ltr" | "rtl">("ltr");
+  useLayoutEffect(() => setDirection(getDirection(undefined, root?.current ?? null)), [root]);
+  return direction;
 }

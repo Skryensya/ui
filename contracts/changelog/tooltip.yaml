@@ -5,6 +5,14 @@
 # hash.
 surface: "4316ecc63a91a121"
 entries:
+  - date: 2026-12-29
+    kind: bugfix
+    es:
+      title: "inline-start e inline-end se invierten en RTL"
+      body: "<code>inline-start</code> abría siempre a la izquierda e <code>inline-end</code> a la derecha. Ahora siguen la dirección del texto, como dice su nombre."
+    en:
+      title: "inline-start and inline-end swap in RTL"
+      body: "<code>inline-start</code> always opened to the left and <code>inline-end</code> to the right. They now follow the text direction, as their names say."
   - date: 2026-11-20
     kind: bugfix
     es:

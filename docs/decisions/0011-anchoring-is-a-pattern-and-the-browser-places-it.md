@@ -34,6 +34,8 @@ What replaced it:
   `-offset`, `-size`, `-justify`, `-align` and `-position-try` no longer exist.
 - **The arrow** is marked `data-part="arrow"`, which is how the popper finds and moves it, and takes
   `data-side` from the side the popper resolved.
+- **The two inline placements swap in RTL** through `anchorSide` (2026-12-29): the popper mirrors an
+  alignment, but takes `left` as left. Menu hands its machine `dir`, which also swaps the arrow keys.
 - **`data-placed`** is written once the popper has measured a box that has no machine, so it is never
   seen at the origin first.
 

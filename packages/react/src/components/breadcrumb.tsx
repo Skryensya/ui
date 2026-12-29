@@ -97,7 +97,7 @@ export function Breadcrumb({
   // reason `MenubarItem` (`menubar.tsx`) calls this for every item regardless of whether it has a
   // dropdown. What is collapsed, real navigation links, opens as a real `Menu`. The ARIA menu
   // pattern's own keyboard model (arrow keys, Home/End, typeahead), not a plain list of `<a>`s.
-  const { service: menuService, api: menuApi } = useMenuMachine({ id: menuId, defaultOpen: false });
+  const { service: menuService, api: menuApi } = useMenuMachine({ id: menuId, root: navRef, defaultOpen: false });
 
   useLayoutEffect(() => {
     const nav = navRef.current;

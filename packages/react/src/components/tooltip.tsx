@@ -3,13 +3,13 @@ import {
   tooltipDefaultPlacement,
   tooltipEvents,
   tooltipParts,
-  tooltipPlacementToZag,
   type TooltipOptions,
 } from "@skryensya/core/tooltip";
 import { tooltip } from "@skryensya/core/machines";
 import { normalizeProps, Portal, useMachine } from "@zag-js/react";
 import { useId, useRef, type ReactNode, type RefObject } from "react";
-import { anchoredParts, anchoredPositioning } from "@skryensya/core/anchored";
+import { anchoredParts, anchoredPositioning, anchorSide } from "@skryensya/core/anchored";
+import { useDirection } from "../direction.js";
 import { anchorProps, positionerProps } from "./anchored.js";
 
 const { interactive: interactiveOption } = tooltipContract.options;
@@ -57,13 +57,14 @@ export function Tooltip({
    * the machine, the stylesheet and the arrow then all name the same side.
    */
   const side = placement ?? tooltipDefaultPlacement;
+  const direction = useDirection(rootRef);
   const service = useMachine(tooltip.machine, {
     id: id ?? generatedId,
     openDelay,
     closeDelay,
     interactive,
     // Fixed, like `.sk-anchored`: the popper measures in the same space the box is laid out in, scroll or not.
-    positioning: { placement: tooltipPlacementToZag[side], ...anchoredPositioning, strategy: "fixed" },
+    positioning: { placement: anchorSide(side, direction), ...anchoredPositioning, strategy: "fixed" },
     disabled,
     open,
     defaultOpen,

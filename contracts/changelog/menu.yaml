@@ -5,6 +5,14 @@
 # hash.
 surface: "0b7e0453dfa2164e"
 entries:
+  - date: 2026-12-29
+    kind: bugfix
+    es:
+      title: "Los submenús se invierten en páginas RTL"
+      body: "En una página de derecha a izquierda, un submenú abre hacia la izquierda y las flechas del teclado que lo abren y lo cierran se invierten con él."
+    en:
+      title: "Submenus mirror in RTL pages"
+      body: "In a right-to-left page a submenu opens to the left, and the arrow keys that open and close it swap with it."
   - date: 2026-11-20
     kind: bugfix
     es:

@@ -220,6 +220,7 @@ export function MenubarItem(publicProps: MenubarItemProps) {
   const eventRootRef = useRef<HTMLDivElement | null>(null);
   const { service, api } = useMenuMachine({
     id,
+    root: eventRootRef,
     defaultOpen: false,
     onOpenChange(details) {
       eventRootRef.current?.dispatchEvent(

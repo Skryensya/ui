@@ -1,9 +1,8 @@
 <script lang="ts">
-  import { anchoredParts, anchoredPositioning } from "@skryensya/core/anchored";
+  import { anchoredParts, anchoredPositioning, anchorSide } from "@skryensya/core/anchored";
   import { tooltip } from "@skryensya/core/machines";
   import {
     tooltipDefaultPlacement,
-    tooltipPlacementToZag,
     tooltipPlacements,
     type TooltipPlacement,
   } from "@skryensya/core/tooltip";
@@ -61,6 +60,8 @@
     : tooltipDefaultPlacement;
   positioner?.setAttribute("data-sk-placement", placement);
 
+  const direction = getComputedStyle(root).direction === "rtl" ? "rtl" : "ltr";
+
   const service = useMachine(tooltip.machine, () => ({
     id: root.id,
     ids: { trigger: trigger?.id || undefined, content: content?.id || undefined },
@@ -68,7 +69,7 @@
     closeDelay: numberAttr("data-close-delay"),
     interactive,
     // Fixed, like `.sk-anchored`: the popper measures in the same space the box is laid out in, scroll or not.
-    positioning: { placement: tooltipPlacementToZag[placement], ...anchoredPositioning, strategy: "fixed" as const },
+    positioning: { placement: anchorSide(placement, direction), ...anchoredPositioning, strategy: "fixed" as const },
     disabled: root.hasAttribute("data-disabled"),
     onOpenChange(details: { open: boolean }) {
       root.dispatchEvent(

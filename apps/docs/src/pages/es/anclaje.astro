@@ -23,11 +23,11 @@ const anatomy = `<!-- EL ANCLA: aquello contra lo que mides. Casi siempre el tri
   </span>
 </span>`;
 
-const escapeHatch = `import { anchoredPositioning, placeAnchored } from "@skryensya/core/anchored";
+const escapeHatch = `import { anchoredPositioning, anchorSide, placeAnchored } from "@skryensya/core/anchored";
 
-// Con una máquina de Zag: un submenú abre al costado, alineado hacia arriba.
-useMachine(menu.machine, {
-  positioning: { ...anchoredPositioning, placement: "right-start", strategy: "fixed" },
+// Con una máquina de Zag: una caja que abre al costado, alineada hacia arriba.
+useMachine(popover.machine, {
+  positioning: { ...anchoredPositioning, placement: \`\${anchorSide("inline-end", direction)}-start\` },
 });
 
 // Sin máquina: el mismo motor, llamado directo. Devuelve cómo deshacerlo.
@@ -102,7 +102,7 @@ const arrowReact = `<Tooltip arrow content="Se guarda solo">
 
   <h2>Cuatro placements, sobre ejes lógicos</h2>
   <p>
-    <code>block-start</code>, <code>block-end</code>, <code>inline-start</code> e <code>inline-end</code>, pedidos con <code>data-sk-placement</code> en el <strong>posicionador</strong> y no en la raíz, porque en React el posicionador se portea y la herencia desde la raíz no llega ahí. Los dos inline hoy se resuelven como izquierda y derecha, y no se dan vuelta en RTL.
+    <code>block-start</code>, <code>block-end</code>, <code>inline-start</code> e <code>inline-end</code>, pedidos con <code>data-sk-placement</code> en el <strong>posicionador</strong> y no en la raíz, porque en React el posicionador se portea y la herencia desde la raíz no llega ahí. Los dos inline cambian de lado en RTL, según la dirección del ancla.
   </p>
   <p>
     Es una <strong>preferencia, no una garantía</strong>: si no entra, el motor la voltea al lado opuesto del <em>mismo eje</em>. Quien pide <code>inline-end</code> quiere la caja al costado, y caer encima sería desobedecer, no adaptarse.

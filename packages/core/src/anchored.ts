@@ -40,8 +40,8 @@ export function isAnchorPlacement(value: unknown): value is AnchorPlacement {
 }
 
 /**
- * Zag's placements are PHYSICAL; ours are logical. This is the translation, for the boxes that are
- * placed by `placeAnchored` and for a machine that is handed the side as an option.
+ * Zag's placements are PHYSICAL; ours are logical. This is the translation in a left-to-right page.
+ * Read it through `anchorSide`, which is the one that knows about RTL.
  */
 export const anchorPlacementToZag = {
   "block-start": "top",
@@ -49,6 +49,20 @@ export const anchorPlacementToZag = {
   "inline-start": "left",
   "inline-end": "right",
 } as const satisfies Record<AnchorPlacement, string>;
+
+export type AnchorSide = (typeof anchorPlacementToZag)[AnchorPlacement];
+
+/**
+ * The physical side a logical placement means where the text runs in `direction`. The popper mirrors an
+ * `align` on its own, but never a side: it takes `left` as left, so the swap has to happen here.
+ */
+export function anchorSide(placement: AnchorPlacement, direction: "ltr" | "rtl"): AnchorSide {
+  if (direction === "rtl") {
+    if (placement === "inline-start") return "right";
+    if (placement === "inline-end") return "left";
+  }
+  return anchorPlacementToZag[placement];
+}
 
 /*
  * Two flat classes, not a BEM pair: the anchor is not inside the positioner, and in React the
@@ -137,10 +151,12 @@ export function placeAnchored(
 ): () => void {
   const arrow = floating.querySelector<HTMLElement>("[data-part=arrow]");
   floating.style.position = strategy;
+  // The anchor's direction and not the box's: React portals the box out of a `dir` its anchor sits in.
+  const side = anchorSide(placement, getComputedStyle(reference).direction === "rtl" ? "rtl" : "ltr");
   const stop = getPlacement(reference, floating, {
     ...anchoredPositioning,
     strategy,
-    placement: align ? `${anchorPlacementToZag[placement]}-${align}` : anchorPlacementToZag[placement],
+    placement: align ? `${side}-${align}` : side,
     gutter,
     sameWidth,
     // A box as wide as its anchor belongs exactly under it: sliding it off the viewport edge misaligns it.
