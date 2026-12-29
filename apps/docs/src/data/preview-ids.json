@@ -1555,5 +1555,13 @@
   "/es/componentes/magnifier|Vidrio de color||filter|Components/Magnifier|Filter|": 1554,
   "/es/componentes/magnifier|En una página de producto|||Components/Magnifier|Product|": 1555,
   "/components/menu|Align: which edge of the button it lines up with||align|Components/Menu|Default|": 1556,
-  "/es/componentes/menu|Align: con qué borde del botón se alinea||align|Components/Menu|Default|": 1557
+  "/es/componentes/menu|Align: con qué borde del botón se alinea||align|Components/Menu|Default|": 1557,
+  "/es/componentes/accordion|Variant: con marco o sin él||variant|Components/Accordion|Exclusive|": 1558,
+  "/es/componentes/gallery|Con Lightbox|||Components/Gallery|Lightbox|": 1559,
+  "/es/componentes/gallery|Arriba|||Components/Gallery|Top|": 1560,
+  "/es/componentes/gallery|A la izquierda, apiladas|||Components/Gallery|Start|": 1561,
+  "/es/componentes/gallery|A la derecha, apiladas|||Components/Gallery|End|": 1562,
+  "/es/componentes/gallery|Más fotos de las que caben|||Components/Gallery|Many|": 1563,
+  "/es/componentes/gallery|Más fotos, en columna|||Components/Gallery|ManyStart|": 1564,
+  "/es/componentes/lightbox||Con lupa||Components/Lightbox|Magnifier|": 1565
 }
