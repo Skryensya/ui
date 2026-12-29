@@ -405,22 +405,6 @@ body {
   outline-offset: 2px;
 }
 
-/* The language menu is near the trailing edge of the header, so its panel opens against the window
-   edge. Menu's own placement is start-aligned (`block-end span-inline-end` + `justify-self: start`,
-   see menu.css), which for this trigger means a panel that starts near the right edge and needs
-   ~190px it does not have: measured, the engine shifted it back on screen and left it flush against
-   the window, overshooting the header's own gutter. End-aligned instead, so the panel's end edge
-   lines up with the trigger's, exactly the mirror of the default. Asked for through the Anclaje
-   escape hooks (ADR-25), the same two properties menu.css writes for its own submenu case, rather
-   than by overriding the pattern's insets.
-
-   This is the CSS path (`position-area`). A browser with no anchor-positioning engine falls back to
-   the machine's own `bottom-start` and Zag's shift, which clamps it on screen the way it does today. */
-.dimensions__language-menu .sk-menu__positioner {
-  --sk-anchored-position-area: block-end span-inline-start;
-  --sk-anchored-justify: end;
-}
-
 /* The language control is the one preference that is a Menu, not a toggle: a click opens a panel
    that already names every language. Its `PrefTooltip` and that panel share the trigger as their
    anchor, so an open menu with the "Idioma" tooltip still showing is two boxes stacked on the same
@@ -3490,19 +3474,13 @@ html[data-sk-component-preview-pref="vanilla"] [data-sk-install-binding="react"]
 }
 
 .docs-appearance-menu {
-  --sk-anchored-name: --docs-appearance-menu-anchor;
   position: relative;
 }
 
 .docs-appearance-menu .sk-menu__positioner {
-  --sk-anchored-position-area: block-end span-all;
-  --sk-anchored-position-try: none;
-  --sk-anchored-justify: anchor-center;
-  /* Docs chrome keeps this menu inside the sticky component header, where native anchor positioning
-     was resolving above the icon in Blink. This menu is not portalled and never has submenus, so the
-     robust answer is ordinary local positioning against its own root. `!important` is intentional:
-     the Menu machine writes physical `top`/`left` fallback coordinates inline, and this one docs-only
-     menu must not inherit those stale coordinates. */
+  /* This menu is not portalled and never has submenus, so it is placed by ordinary local positioning
+     against its own root, end-aligned with its trigger. `!important` is intentional: the Menu machine
+     writes its own coordinates inline, and this one docs-only menu must not take them. */
   position: absolute !important;
   inset-block-start: calc(100% + var(--space-stack-xs)) !important;
   inset-inline-end: 0 !important;

@@ -270,22 +270,6 @@
     flex: none;
   }
 
-  /*
-   * The overflow menu's trigger sits at the actions bar's own trailing edge, which is also the
-   * card's: Menu's own default (`block-end span-inline-end` + `justify: start`, a leading-aligned
-   * dropdown) grows the panel further TOWARD the trailing edge, so here it would keep going straight
-   * off the card. `span-inline-start` + `justify: end` flips which side the region spans from: it
-   * starts at the anchor's own column and reaches back toward the leading edge instead, so the
-   * panel's trailing edge lands flush with the trigger's and grows the other way, back over the card.
-   * This is the pattern's own sanctioned override path (pattern < component < requested placement,
-   * see patterns/anchored.css): the header never has to reserve room a reader never sees used,
-   * because the menu opens the one direction that already has it.
-   */
-  .sk-component-preview__actions [data-sk-menu-positioner] {
-    --sk-anchored-position-area: block-end span-inline-start;
-    --sk-anchored-justify: end;
-  }
-
   /* The overflow trigger's glyph, turned on its side: `more` is the right ROLE (there are actions
    * behind this trigger), but the set draws it as three dots in a row, the horizontal mark read
    * elsewhere on the site as "there is more text this way". A menu trigger reads as one more

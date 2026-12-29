@@ -59,7 +59,7 @@ const { id, name, tree, file, selector, hooks: listed, appearances = [], fit = f
 const t = useTranslations(getLocale(Astro.url));
 const inSheet = tokens.filter((token) => token.file === file);
 /* Unlisted, a sheet's hooks are the ones named for the component (`--sk-app-bar-*`): the rest of what it
-   declares is shared plumbing (`--sk-anchored-offset`) or per-variant math. A sheet with none keeps all. */
+   declares is shared plumbing (`--sk-anchored-z`) or per-variant math. A sheet with none keeps all. */
 const ownPrefix = `--sk-${file.replace(/^.*\//, "").replace(/\.css$/, "")}-`;
 const own = inSheet.filter((token) => token.name.startsWith(ownPrefix));
 const hooks = listed

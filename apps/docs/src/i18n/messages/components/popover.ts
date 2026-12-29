@@ -69,7 +69,7 @@ export const popoverMessages = {
 
     "popoverPage.contract3": "<code>Popover.bare</code> no agrega roles: el contenido trae su propia semántica.",
 
-    "popoverPage.contract2": "El panel se ancla a su botón con CSS anchor positioning.",
+    "popoverPage.contract2": "El panel se ancla a su botón y pasa al lado opuesto cuando no entra.",
 
     "popoverPage.contract1": 'Usa el atributo nativo <code>popover="auto"</code>: la capa superior, <kbd>Esc</kbd> y el cierre por clic afuera son del navegador.',
 
@@ -230,7 +230,7 @@ export const popoverMessages = {
 
     "popoverPage.contract3": "<code>Popover.bare</code> adds no roles: the content brings its own semantics.",
 
-    "popoverPage.contract2": "The panel anchors to its button with CSS anchor positioning.",
+    "popoverPage.contract2": "The panel anchors to its button and moves to the opposite side when it does not fit.",
 
     "popoverPage.contract1": 'It uses the native <code>popover="auto"</code> attribute: the top layer, <kbd>Esc</kbd> and click-outside dismissal belong to the browser.',
 
